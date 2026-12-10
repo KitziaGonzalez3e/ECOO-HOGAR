@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecoo Hogar · Agua, PET y Espacios</title>
+  <meta name="description" content="Ecoo Hogar: mide agua, PET y residuos en hogar, parque, plaza, escuela u oficina." />
+  <style>
+    :root { 
+      --bg:#f4f7f5; 
+      --card:#fff; 
+      --primary:#6b1b1b; 
+      --primary-hover:#53141e; 
+      --accent:#2c7be5; 
+      --green:#2f9e44; 
+      --text:#1f2933; 
+      --muted:#616e7c; 
+      --border:#dce3e0; 
+      --danger:#c92a2a; 
+      --radius:12px; 
+      --shadow:0 4px 14px rgba(0,0,0,.06); 
+    }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; padding-bottom:48px; }
+    body.theme-kids { --primary:#0b7285; --primary-hover:#087f8c; }
+    body.theme-youth { --primary:#5f3dc4; --primary-hover:#4c2f9e; }
+    .topbar { background:#1f2933; color:#fff; font-size:.78rem; display:flex; justify-content:space-between; padding:8px 18px; flex-wrap:wrap; gap:4px; }
+    .app-header { background:linear-gradient(135deg,#53141e,#862323); color:#fff; padding:20px 24px; box-shadow:var(--shadow); }
+    .header-inner { max-width:1220px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    .logo-box { display:flex; gap:12px; align-items:center; }
+    .logo { width:52px; height:52px; background:#fff; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:28px; }
+    .header-badge { background:rgba(255,255,255,.2); padding:4px 10px; border-radius:999px; font-size:.75rem; font-weight:700; }
+    .app-header h1 { font-size:1.4rem; } .app-header p { font-size:.88rem; opacity:.9; }
+    .nav-tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tab-btn { background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.3); padding:9px 14px; border-radius:8px; cursor:pointer; font-weight:600; }
+    .tab-btn.active, .tab-btn:hover { background:#fff; color:var(--primary); }
+    .btn-outline { background:transparent; color:#fff; border:1px solid #fff; padding:9px 14px; border-radius:8px; cursor:pointer; font-weight:600; }
+    .container { max-width:1220px; margin:24px auto 0; padding:0 18px; }
+    .view { display:none; } .view.active { display:block; }
+    .agua-panel { display:none; } .agua-panel.active { display:block; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch; }
+    .grid-2 > .card { height:100% !important; display:flex !important; flex-direction:column !important; margin-bottom:0 !important; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); margin-bottom:20px; }
+    .card h2 { font-size:1.2rem; color:var(--primary); border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .card-head-flex { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; }
+    .section-subtitle { font-size:.98rem; margin:14px 0 8px; color:var(--primary); }
+    .muted-text, .hint-text { font-size:.86rem; color:var(--muted); margin-bottom:10px; display:block; }
+    .login-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch; }
+    .login-grid > .card { height:100%; display:flex; flex-direction:column; margin-bottom:0; }
+    .feature-list { padding-left:18px; font-size:.9rem; display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+    .hero { background:#fff; border:1px solid var(--border); border-radius:16px; padding:28px; display:grid; grid-template-columns:1.6fr 1fr; gap:24px; margin-bottom:20px; box-shadow:var(--shadow); }
+    .hero-badge { background:#ebfbee; color:#1b5e20; padding:6px 12px; border-radius:999px; font-size:.78rem; font-weight:700; }
+    .hero h2 { font-size:1.9rem; line-height:1.15; margin:14px 0 10px; color:var(--primary); } .hero h2 span { color:var(--green); }
+    .hero-stats { display:flex; gap:12px; margin-top:16px; flex-wrap:wrap; } .hero-stats div { background:var(--bg); border-radius:10px; padding:12px 16px; display:flex; flex-direction:column; }
+    .hero-card { background:var(--bg); border-radius:14px; padding:20px; text-align:center; } .hero-emoji { font-size:44px; }
+    .hero-list { list-style:none; text-align:left; margin:14px 0; font-size:.9rem; } .hero-list li { padding:8px 0; border-bottom:1px solid #e9ecef; }
+    .form-group { margin-bottom:14px; } label { display:block; font-size:.86rem; font-weight:600; margin-bottom:5px; }
+    input, select { width:100%; padding:11px 12px; border:1px solid var(--border); border-radius:8px; font-size:.92rem; background:#fff; }
+    input:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(107,27,27,.14); }
+    input[type=range] { padding:0; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 14px; border-radius:8px; border:none; font-weight:600; font-size:.88rem; cursor:pointer; }
+    .btn-primary { background:var(--primary); color:#fff; width:100%; } .btn-primary:hover { background:var(--primary-hover); }
+    .btn-secondary { background:#e9ecef; color:var(--text); } .btn-danger { background:#fff5f5; color:var(--danger); border:1px solid #ffc9c9; } .btn-export { background:var(--accent); color:#fff; }
+    .success-banner { display:none; background:#ebfbee; border:1px solid #2f9e44; color:#1b5e20; padding:10px 14px; border-radius:8px; font-weight:600; }
+    .error-msg { display:none; color:var(--danger); font-weight:600; margin-top:10px; }
+    .per-person-box { background:#f0f7ff; border:1px solid #90c2ff; border-radius:8px; padding:12px 14px; margin-bottom:16px; font-size:.86rem; }
+    .per-person-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+    .per-person-card { background:#fff; border:1px solid #d0e5ff; border-radius:8px; padding:10px; line-height:1.6; }
+    .info-strip { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:14px; font-size:.85rem; }
+    .uses-list { padding-left:18px; margin-bottom:14px; font-size:.87rem; } .uses-list li { margin-bottom:6px; }
+    .clean-list { padding-left:18px; font-size:.87rem; }
+    .days-selector { display:flex; flex-wrap:wrap; gap:8px; }
+    .day-chip { display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border:1px solid var(--border); border-radius:999px; font-size:.82rem; font-weight:600; background:var(--bg); cursor:pointer; } .day-chip input { width:auto; margin:0; }
+    .devices-list { display:flex; flex-direction:column; gap:8px; margin-bottom:8px; }
+    .device-item { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:#fafcfb; font-size:.85rem; }
+    .device-info { display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .device-actions { display:flex; gap:6px; align-items:center; } .device-actions select { width:auto; }
+    .device-add-row { display:grid; grid-template-columns:1.5fr 1fr .8fr auto; gap:8px; }
+    .device-tag { padding:2px 8px; border-radius:999px; font-size:.75rem; font-weight:700; } .st-sirve { background:#ebfbee; color:#1b5e20; } .st-parcial { background:#fff9db; color:#8a5300; } .st-nosirve { background:#fff5f5; color:var(--danger); }
+    .metrics-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
+    .metric-box { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px; min-height:96px; display:flex; flex-direction:column; justify-content:center; }
+    .metric-box .label { font-size:.76rem; color:var(--muted); text-transform:uppercase; font-weight:700; } .metric-box .value { font-size:1.22rem; font-weight:700; color:var(--primary); } .metric-box .sub { font-size:.78rem; color:var(--muted); }
+    .breakdown-list { list-style:none; } .breakdown-item { margin-bottom:12px; }
+    .breakdown-header { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:.86rem; font-weight:600; margin-bottom:4px; }
+    .bar-bg { height:9px; background:#e9ecef; border-radius:99px; overflow:hidden; } .bar-fill { height:100%; background:var(--primary); }
+    .sub-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .sub-tab-btn { background:#fff; border:1px solid var(--border); padding:9px 14px; border-radius:999px; cursor:pointer; font-weight:600; } .sub-tab-btn.active { background:var(--primary); color:#fff; }
+    .dynamic-stack { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+    .dynamic-box { border:1px solid var(--border); border-radius:8px; padding:12px; background:#fafcfb; }
+    .action-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .admin-login-box { max-width:440px; margin:24px auto; }
+    .admin-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+    .toolbar-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .table-wrap { width:100%; overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:.84rem; } th, td { padding:9px 10px; border-bottom:1px solid var(--border); text-align:left; } th { background:var(--bg); }
+    .footer-final { background:#1f2933; color:#fff; border-radius:14px; padding:20px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:20px; font-size:.85rem; }
+    .footer-final span { opacity:.8; } .footer-pill { background:#2f9e44; padding:6px 12px; border-radius:999px; font-weight:700; }
+    .ayuda-espacio { background:#fffbe6; border:1px solid #f08c00; border-left:6px solid #f08c00; border-radius:10px; padding:14px; display:flex; gap:12px; margin:12px 0; }
+    .ayuda-espacio-form { background:#ebfbee; border-color:#2f9e44; border-left-color:#2f9e44; }
+    .ayuda-mini { background:#f0f7ff; border-color:#2c7be5; border-left-color:#2c7be5; padding:10px 12px; align-items:center; }
+    .ayuda-icono { font-size:32px; line-height:1; flex-shrink:0; }
+    .ayuda-tips { padding-left:18px; font-size:.85rem; margin:8px 0 0; display:flex; flex-direction:column; gap:4px; }
+    .ejemplo-nino { background:#fff; border-radius:8px; padding:10px; margin-top:10px; font-size:.84rem; }
+    .checklist-espacio { display:flex; flex-direction:column; gap:4px; font-size:.84rem; }
+    .check-item { background:#fff; padding:6px 10px; border-radius:999px; display:inline-block; }
+    .ayuda-error { display:block; background:#fff5f5; color:#c92a2a; padding:8px 10px; border-radius:8px; margin-top:8px; font-weight:600; font-size:.82rem; }
+    @media (max-width:900px) { .grid-2, .login-grid, .hero { grid-template-columns:1fr; } .grid-2 > .card, .login-grid > .card { height:auto !important; } .hero h2 { font-size:1.5rem; } }
+    @media (max-width:640px) { .device-add-row { grid-template-columns:1fr; } }
+  
+    .ayudante-picker { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:6px; }
+    .ayudante-chip { border:1.5px solid #0284c7; background:#ffffff; color:#0f172a; border-radius:999px; padding:4px 10px; font-size:0.74rem; font-weight:700; cursor:pointer; }
+    .ayudante-chip.active { background:#0f766e; color:#ffffff; border-color:#0f766e; }
+    .mascot-svg.focus-goti .char-peti { opacity: 0.28; }
+    .mascot-svg.focus-peti .char-goti { opacity: 0.28; }
+    .mascot-svg.focus-ambos .char-goti, .mascot-svg.focus-ambos .char-peti { opacity: 1; }
+
+    .llamativo-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #ecfeff 50%, #f0fdf4 100%);
+      border: 2px solid #0284c7;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .llamativo-pill {
+      background: #0f766e;
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .mascot-v12-box {
+      background: #f8fafc;
+      border: 2px solid #7dd3fc;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .mascot-v12-bubble {
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: #0f172a;
+      text-align: left;
+    }
+    .post-login-modal-v12 {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .post-login-modal-v12.active { display: flex; }
+    .post-login-card-v12 {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+  
+    .post-login-card-v12 {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #0284c7;
+      border-radius: 18px;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.28);
+    }
+    .modal-mascota-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #ecfeff 0%, #f0fdf4 100%);
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .modal-mascota-texto {
+      font-size: 0.88rem;
+      color: #0f172a;
+      line-height: 1.45;
+    }
+    .bloque-agua-bonito {
+      border: 1.5px solid #7dd3fc !important;
+      border-radius: 14px !important;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%) !important;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+    }
+    .bloque-pet-bonito {
+      border: 1.5px solid #86efac !important;
+      border-radius: 14px !important;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%) !important;
+      box-shadow: 0 4px 12px rgba(47, 158, 68, 0.08);
+    }
+    .preview-bonito {
+      background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%) !important;
+      border: 1.5px solid #2f9e44 !important;
+      border-radius: 12px !important;
+      font-weight: 600;
+    }
+
+  
+    .app-header {
+      background: linear-gradient(135deg, #0f766e 0%, #16a34a 55%, #22c55e 100%) !important;
+      color: #ffffff;
+      padding: 22px 24px;
+      border-bottom: 3px solid #bbf7d0;
+    }
+    .header-slogan-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .header-status-pill {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.25);
+      color: #ecfdf5;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .lema-strip-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 100%);
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .lema-strip-frase {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #14532d;
+      margin-bottom: 10px;
+    }
+    .lema-strip-tags {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .estilo-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      color: #0369a1;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .selector-modulos-visual {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 14px 0 16px;
+    }
+    .opcion-modulo-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .opcion-modulo-card:hover {
+      transform: translateY(-2px);
+      border-color: #16a34a;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.12);
+    }
+    .opcion-modulo-card.activa {
+      border-color: #15803d;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.15);
+    }
+    .opcion-modulo-icono {
+      font-size: 1.65rem;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .opcion-modulo-titulo {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .opcion-modulo-tag {
+      display: inline-block;
+      margin-top: 6px;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .opcion-modulo-card.activa .opcion-modulo-tag {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .btn-admin-full {
+      width: 100%;
+      background: #e2e8f0;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn-admin-full:hover {
+      background: #cbd5e1;
+    }
+
+  
+    .quick-actions-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+    }
+    .quick-pill-btn {
+      border: 1.5px solid #0284c7;
+      background: #f0f9ff;
+      color: #0369a1;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .quick-pill-btn:hover, .quick-pill-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .mascot-interact-tip {
+      margin-top: 8px;
+      background: #fefce8;
+      border: 1px dashed #eab308;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: #713f12;
+      font-weight: 600;
+    }
+    .mascot-svg .char-goti, .mascot-svg .char-peti {
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .mascot-svg .char-goti:hover, .mascot-svg .char-peti:hover {
+      transform: scale(1.06);
+    }
+
+  
+    .guia-tiempo-box {
+      background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 100%);
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+    .guia-tiempo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .guia-tiempo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .guia-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .guia-stat-card .g-lbl {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+    }
+    .guia-stat-card .g-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+    .guia-stat-card .g-sub {
+      font-size: 0.76rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .guia-consejos-lista {
+      margin: 10px 0 0 18px;
+      font-size: 0.84rem;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+  
+    .cierre-aplicar-box {
+      display: none;
+      background: linear-gradient(135deg, #ecfeff 0%, #f0fdf4 100%);
+      border: 2px solid #16a34a;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 12px;
+      text-align: center;
+    }
+    .cierre-aplicar-box.active {
+      display: block;
+    }
+    .cierre-aplicar-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1.5px solid #86efac;
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+    .cierre-aplicar-eslogan {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #14532d;
+      margin: 8px 0 6px;
+    }
+    .cierre-aplicar-despedida {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0369a1;
+      margin-top: 4px;
+    }
+    .cierre-aplicar-fecha {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-top: 8px;
+    }
+
+      body.admin-vista-activa .hero-banner { display: block; }
+  </style>
+</head>
+<body class="theme-adult">
+  <div class="topbar"><span>🌱 Ecoo Hogar · Educación Ambiental</span><span>♻️ Escuela + Hogar + Comunidad</span></div>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo-box">
+        <div class="logo">🏠</div>
+        <div>
+          <div class="header-slogan-pill">⚡ "¡Menos gotas perdidas, más botellas que suman!"</div><br>
+          <span class="header-status-pill" id="badge-perfil">Gotita Ecoo · Listo para empezar</span>
+          <h1 id="titulo-app">Ecoo Hogar</h1>
+          <p id="subtitulo-app">Agua · PET · Dinero en tu bolsillo</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="main-nav" style="display: none;">
+        <button type="button" class="tab-btn" data-view="agua">💧 Agua</button>
+        <button type="button" class="tab-btn" data-view="residuos">♻️ Residuos y PET</button>
+        <button type="button" class="tab-btn" data-view="ambos">⚡ Ambos</button>
+        <button type="button" class="tab-btn" data-view="admin">🔐 Admin</button>
+        <button type="button" class="btn-outline" id="btn-cambiar-usuario">Cambiar perfil</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="lema-strip-tags">
+        <span>💧 Agua</span>
+        <span>🍾 PET</span>
+        <span>💰 Ahorro</span>
+      </div>
+    </div>
+    <section id="view-login" class="view active">
+      <div style="max-width:680px; margin:0 auto;"><div class="card">
+          <h2>✨ Registro rápido</h2>
+          <p class="muted-text">Elige tu edad, el tipo de espacio donde se aplicará y qué módulos quieres activar.</p>
+          <div class="mascot-v12-box">
+            <svg class="mascot-svg" viewBox="0 0 220 155" width="175" height="125" xmlns="http://www.w3.org/2000/svg" aria-label="Peti-Goti: Goti de Agua y Peti de PET">
+  <ellipse cx="110" cy="144" rx="74" ry="8" fill="rgba(15, 23, 42, 0.12)"/>
+
+  <!-- GOTI: Gotita de Agua -->
+  <g class="char-goti" transform="translate(12, 16)">
+    <path d="M44 12 C44 12 12 54 12 78 C12 98 26 110 44 110 C62 110 76 98 76 78 C76 54 44 12 44 12 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3.5"/>
+    <path d="M26 64 C22 72 22 81 26 88" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="33" cy="70" r="5.5" fill="#0f172a"/>
+    <circle cx="35" cy="68" r="2" fill="#ffffff"/>
+    <circle cx="55" cy="70" r="5.5" fill="#0f172a"/>
+    <circle cx="57" cy="68" r="2" fill="#ffffff"/>
+    <path d="M36 81 Q44 89 52 81" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M44 14 Q60 3 72 13 Q58 22 44 14 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+    <text x="44" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">GOTI 💧</text>
+  </g>
+
+  <!-- Conexión central -->
+  <circle cx="110" cy="74" r="13" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+  <text x="110" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e">&amp;</text>
+
+  <!-- PETI: Botella PET -->
+  <g class="char-peti" transform="translate(128, 14)">
+    <rect x="26" y="4" width="24" height="10" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+    <rect x="29" y="14" width="18" height="8" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+    <path d="M24 22 L52 22 L60 36 V104 Q60 112 52 112 H24 Q16 112 16 104 V36 Z" fill="#e0f2fe" fill-opacity="0.88" stroke="#0284c7" stroke-width="3.5"/>
+    <rect x="20" y="54" width="36" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="29" cy="67" r="4.5" fill="#0f172a"/>
+    <circle cx="30.5" cy="65.5" r="1.5" fill="#ffffff"/>
+    <circle cx="47" cy="67" r="4.5" fill="#0f172a"/>
+    <circle cx="48.5" cy="65.5" r="1.5" fill="#ffffff"/>
+    <path d="M32 77 Q38 83 44 77" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <text x="38" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">PETI 🍾</text>
+  </g>
+</svg>
+            <div class="mascot-v12-bubble" id="mascot-v12-saludo">
+              🤖 <strong>Peti-Goti:</strong> Goti cuida tu agua y Peti tu PET.
+            </div>
+            <div class="ayudante-picker" aria-label="Seleccionar ayudante">
+              <button type="button" class="ayudante-chip" data-ayudante="goti">💧 Goti</button>
+              <button type="button" class="ayudante-chip" data-ayudante="peti">🍾 Peti</button>
+              <button type="button" class="ayudante-chip active" data-ayudante="ambos">⚡ Peti-Goti</button>
+            </div>
+          </div>
+          <div class="selector-modulos-visual" id="selector-modulos-visual">
+            <div class="opcion-modulo-card" data-valor-utilidad="agua" id="card-op-agua">
+              <div class="opcion-modulo-icono">🚿</div>
+              <div class="opcion-modulo-titulo">Agua</div>
+              <span class="opcion-modulo-tag">Goti</span>
+            </div>
+            <div class="opcion-modulo-card" data-valor-utilidad="residuos" id="card-op-pet">
+              <div class="opcion-modulo-icono">🍾</div>
+              <div class="opcion-modulo-titulo">PET</div>
+              <span class="opcion-modulo-tag">Peti</span>
+            </div>
+            <div class="opcion-modulo-card activa" data-valor-utilidad="ambos" id="card-op-ahorro">
+              <div class="opcion-modulo-icono">💰</div>
+              <div class="opcion-modulo-titulo">Ahorro</div>
+              <span class="opcion-modulo-tag">Ambos</span>
+            </div>
+            <button type="button" class="btn-admin-full" id="btn-admin-rapido-visual">🔐 Admin</button>
+          </div>
+          <div class="quick-actions-bar" id="barra-ejemplos-rapidos">
+            <button type="button" class="quick-pill-btn" data-preset="hogar">🏠 Ejemplo Hogar</button>
+            <button type="button" class="quick-pill-btn" data-preset="escuela">🏫 Ejemplo Escuela</button>
+            <button type="button" class="quick-pill-btn" data-preset="parque">🌳 Ejemplo Parque</button>
+          </div>
+          <div class="mascot-interact-tip" id="mascot-tip-dinamico">
+            💡 Haz clic en Goti, en Peti o en un ejemplo rápido para probar al instante.
+          </div>
+          <form id="form-usuario-login">
+            <div class="form-group"><label for="user-nombre">Nombre o responsable</label><input type="text" id="user-nombre" placeholder="Ej. Laura / Operaciones / Área Ambiental" required /></div>
+            <div class="form-group"><label for="user-edad">Edad</label><input type="number" id="user-edad" min="4" max="110" value="25" required /><div class="estilo-badge-pill" id="preview-estilo-edad">🎨 Estilo: Adulto</div></div>
+            <div class="form-group"><label for="user-espacio">Espacio o situación donde se va a ocupar</label>
+              <select id="user-espacio" required>
+                <option value="hogar">Hogar / Vivienda</option><option value="parque">Parque / Área Verde</option><option value="centro_comercial">Centro Comercial / Plaza</option><option value="escuela">Escuela / Institución Educativa</option><option value="oficina">Oficina / Sucursal</option><option value="otro">Otro espacio</option>
+              </select></div>
+            <div class="form-group"><label for="user-utilidad">¿Qué vas a ocupar?</label>
+              <select id="user-utilidad" required><option value="agua">Solo Agua</option><option value="residuos">Solo Residuos y PET</option><option value="ambos" selected>Ambos (Agua + Residuos y PET)</option></select>
+              <small class="hint-text" id="preview-utilidad">Activa cálculos de agua y de residuos/PET adaptados al espacio elegido.</small></div>
+            <div id="ayuda-espacio-login" class="ayuda-espacio">
+              <div class="ayuda-icono" id="ayuda-espacio-icono">🏠</div>
+              <div><strong id="ayuda-espacio-titulo">Hogar / Vivienda</strong><p id="ayuda-espacio-texto" class="muted-text" style="margin:0;"></p><ul id="ayuda-espacio-tips" class="ayuda-tips"></ul><div id="ayuda-espacio-ejemplo" class="ejemplo-nino"></div></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Ingresar</button>
+          </form>
+        </div>
+        </div>
+    </section>
+    <section id="view-agua" class="view">
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab-btn active" data-agua-tab="registro">1. Parámetros de agua</button>
+        <button type="button" class="sub-tab-btn" data-agua-tab="resumen">2. Resumen</button>
+        <button type="button" class="sub-tab-btn" data-agua-tab="simulacion">3. Simulación de ahorro</button>
+        <button type="button" class="sub-tab-btn" data-agua-tab="estadisticas">4. Estadísticas</button>
+      </div>
+      <div id="agua-registro" class="agua-panel active">
+        <div class="card">
+          <div class="card-head-flex"><div><h2 id="titulo-agua-espacio">Consumo y Ahorro de Agua</h2><p class="muted-text" id="desc-agua-espacio" style="margin-bottom:0;">Ajustado al espacio seleccionado.</p></div><button type="button" class="btn btn-secondary" id="btn-ejemplo-agua">Cargar ejemplo</button></div>
+          <div id="ayuda-agua-espacio" class="ayuda-espacio ayuda-mini"><span id="ayuda-agua-icono">💧</span><span id="ayuda-agua-texto"></span></div>
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:#f0f9ff; border:1.5px solid #7dd3fc; border-radius:14px; padding:10px 14px; margin:10px 0;">
+            <svg class="mascot-svg" viewBox="0 0 220 155" width="175" height="125" xmlns="http://www.w3.org/2000/svg" aria-label="Peti-Goti: Goti de Agua y Peti de PET">
+  <ellipse cx="110" cy="144" rx="74" ry="8" fill="rgba(15, 23, 42, 0.12)"/>
+
+  <!-- GOTI: Gotita de Agua -->
+  <g class="char-goti" transform="translate(12, 16)">
+    <path d="M44 12 C44 12 12 54 12 78 C12 98 26 110 44 110 C62 110 76 98 76 78 C76 54 44 12 44 12 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3.5"/>
+    <path d="M26 64 C22 72 22 81 26 88" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="33" cy="70" r="5.5" fill="#0f172a"/>
+    <circle cx="35" cy="68" r="2" fill="#ffffff"/>
+    <circle cx="55" cy="70" r="5.5" fill="#0f172a"/>
+    <circle cx="57" cy="68" r="2" fill="#ffffff"/>
+    <path d="M36 81 Q44 89 52 81" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M44 14 Q60 3 72 13 Q58 22 44 14 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+    <text x="44" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">GOTI 💧</text>
+  </g>
+
+  <!-- Conexión central -->
+  <circle cx="110" cy="74" r="13" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+  <text x="110" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e">&amp;</text>
+
+  <!-- PETI: Botella PET -->
+  <g class="char-peti" transform="translate(128, 14)">
+    <rect x="26" y="4" width="24" height="10" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+    <rect x="29" y="14" width="18" height="8" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+    <path d="M24 22 L52 22 L60 36 V104 Q60 112 52 112 H24 Q16 112 16 104 V36 Z" fill="#e0f2fe" fill-opacity="0.88" stroke="#0284c7" stroke-width="3.5"/>
+    <rect x="20" y="54" width="36" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="29" cy="67" r="4.5" fill="#0f172a"/>
+    <circle cx="30.5" cy="65.5" r="1.5" fill="#ffffff"/>
+    <circle cx="47" cy="67" r="4.5" fill="#0f172a"/>
+    <circle cx="48.5" cy="65.5" r="1.5" fill="#ffffff"/>
+    <path d="M32 77 Q38 83 44 77" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <text x="38" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">PETI 🍾</text>
+  </g>
+</svg>
+            <div style="flex:1; min-width:200px;">
+              <strong style="color:#0369a1;">💧 Goti &amp; 🍾 Peti</strong>
+              <p class="muted-text" style="margin:2px 0 0;">Revisa el pago de tu recibo de agua y tu consumo semanal.</p>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:14px;">
+            <div class="form-group"><label for="banos">Baños / módulos sanitarios</label><input type="number" id="banos" min="1" placeholder="Ej. 2" /><small class="hint-text">Cuenta baños reales, no salones ni locales.</small></div>
+            <div class="form-group"><label for="cantidadPersonas">Personas / usuarios diarios</label><input type="number" id="cantidadPersonas" min="1" placeholder="Ej. 4" /><small class="hint-text">En hogar son los que viven ahí. En parque son visitantes.</small></div>
+            <div class="form-group"><label for="diasUsoAguaSemana">Días de uso / semana</label><select id="diasUsoAguaSemana"><option value="5">5 días</option><option value="6">6 días</option><option value="7" selected>7 días</option></select></div>
+          </div>
+          <div id="bloque-detalle-edades" style="display:none;">
+            <button type="button" class="btn btn-secondary" id="btn-crear-personas">Detallar edad por persona (opcional)</button>
+            <small class="hint-text">Solo en Hogar. Te ayuda a calcular mejor porque un niño usa menos agua que un adulto.</small>
+            <div id="camposPersonas" class="dynamic-stack"></div>
+          </div>
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="form-group"><label for="tipoPago">Periodicidad del cobro de agua</label><select id="tipoPago"><option value="mensual" selected>Mensual</option><option value="anual">Anual</option></select></div>
+            <div class="form-group"><label for="pago">¿Cuál es el pago del recibo de agua? ($ MXN)</label><input type="number" id="pago" min="0" step="0.01" placeholder="Ej. 500" /></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Equipos de Lavado / Limpieza con Agua</h2>
+          <p class="muted-text">Ej. Lavadora en hogar, hidrolavadora en parque o plaza.</p>
+          <div class="form-group"><label for="cantidadLavadoras">Cantidad de lavadoras o equipos de lavado</label><input type="number" id="cantidadLavadoras" min="0" placeholder="Ej. 1" /></div>
+          <button type="button" class="btn btn-secondary" id="btn-crear-lavadoras">Crear campos de equipos</button>
+          <div id="camposLavadoras" class="dynamic-stack"></div>
+          <div class="action-row"><button type="button" class="btn btn-primary" id="btn-guardar-agua">Guardar datos de agua</button><button type="button" class="btn btn-danger" id="btn-reiniciar-agua">Limpiar datos</button></div>
+        </div>
+      </div>
+      <div id="agua-resumen" class="agua-panel"><div id="resultadoResumen" class="card"><p class="muted-text">Aún no hay datos guardados. Completa <strong>1. Parámetros de agua</strong>.</p></div></div>
+      <div id="agua-simulacion" class="agua-panel"><div class="card"><h2>Simulación de Ahorro de Agua</h2><div class="grid-2"><div class="form-group"><label for="periodoAhorro">Periodo de proyección</label><select id="periodoAhorro"><option value="1" selected>1 año</option><option value="5">5 años</option><option value="10">10 años</option><option value="15">15 años</option></select></div><div class="form-group" style="display:flex; align-items:end;"><button type="button" class="btn btn-primary" id="btn-calcular-agua">Calcular simulación</button></div></div><div id="resultadoSimulacion"></div></div></div>
+      <div id="agua-estadisticas" class="agua-panel"><div id="resultadoEstadisticas" class="card"><p class="muted-text">Guarda los datos de agua para ver el desglose mensual.</p></div></div>
+    </section>
+    <section id="view-residuos" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head-flex"><div><h2 id="titulo-residuos-espacio">Residuos, PET y Operación</h2><p class="muted-text" id="desc-residuos-espacio" style="margin-bottom:0;">Calcula generación total, volumen de PET, equipos e inversión según el espacio.</p></div><button type="button" class="btn btn-secondary" id="btn-ejemplo-sucursal">Cargar ejemplo</button></div>
+          <div id="ayuda-espacio-form" class="ayuda-espacio ayuda-espacio-form">
+            <div class="ayuda-icono" id="ayuda-form-icono">🏠</div>
+            <div style="flex:1;"><strong id="ayuda-form-titulo">Estás registrando: Hogar</strong><p id="ayuda-form-texto" class="muted-text" style="margin:2px 0 6px;"></p><div id="ayuda-form-checklist" class="checklist-espacio"></div><small id="ayuda-form-error" class="ayuda-error"></small></div>
+          </div>
+          <div id="registro-exito" class="success-banner" style="margin-top:12px;">Registro guardado. Ya está disponible en el Panel Admin.</div>
+          <form id="form-escuela" style="margin-top:12px;">
+            <div class="form-group"><label for="nombre-escuela">Identificador del espacio o sucursal</label><input type="text" id="nombre-escuela" placeholder="Ej. Espacio / Sucursal / Área" required /></div>
+            <div class="form-group"><label for="tipo-institucion">Tipo de espacio</label><select id="tipo-institucion" required><option value="hogar">Hogar / Vivienda</option><option value="parque">Parque / Área Verde</option><option value="centro_comercial">Centro Comercial / Plaza</option><option value="escuela">Escuela / Institución Educativa</option><option value="oficina">Oficina / Sucursal</option><option value="otro">Otro espacio</option></select></div>
+            <div class="grid-3">
+              <div class="form-group"><label for="num-alumnos">Habitantes / Visitantes / Alumnos</label><input type="number" id="num-alumnos" min="0" max="250000" value="500" required /><small class="hint-text">Mira la ayuda verde arriba, ahí te dice qué contar.</small></div>
+              <div class="form-group"><label for="num-personal">Personal / Staff / Apoyo</label><input type="number" id="num-personal" min="0" max="50000" value="50" required /></div>
+              <div class="form-group"><label for="asistencia-pct">Presencia / Afluencia (%)</label><input type="number" id="asistencia-pct" min="1" max="100" value="85" required /><small class="hint-text">Nadie tiene 100%. Si faltan pocos, pon 85% o 90%.</small></div>
+            </div>
+            <div class="grid-3">
+              <div class="form-group"><label for="dias-semana">Días activos / semana</label><select id="dias-semana"><option value="5">5 días</option><option value="6">6 días</option><option value="7" selected>7 días</option></select></div>
+              <div class="form-group"><label for="dias-extra-mes">Días extra / picos al mes</label><input type="number" id="dias-extra-mes" min="0" max="25" value="2" /><small class="hint-text">Ej. Kermés, fin de semana, evento.</small></div>
+              <div class="form-group"><label for="asistencia-extra-pct">Presencia en días extra (%)</label><input type="number" id="asistencia-extra-pct" min="0" max="100" value="50" /></div>
+            </div>
+            <div class="form-group"><label>Días con mayor movimiento o grupos específicos</label>
+              <div class="days-selector" id="dias-asistencia-grupo">
+                <label class="day-chip"><input type="checkbox" value="Lun" checked /> Lun</label><label class="day-chip"><input type="checkbox" value="Mar" checked /> Mar</label><label class="day-chip"><input type="checkbox" value="Mié" checked /> Mié</label><label class="day-chip"><input type="checkbox" value="Jue" checked /> Jue</label><label class="day-chip"><input type="checkbox" value="Vie" checked /> Vie</label><label class="day-chip"><input type="checkbox" value="Sáb" /> Sáb</label><label class="day-chip"><input type="checkbox" value="Dom" /> Dom</label>
+              </div>
+              <div class="grid-2" style="gap:10px; margin-top:8px;"><div><label for="pct-alumnos-dias-especiales">% participantes en esos días</label><input type="number" id="pct-alumnos-dias-especiales" min="0" max="100" value="40" /></div><div><label for="inversion-inicial">Inversión en acopio / PET ($ MXN)</label><input type="number" id="inversion-inicial" min="0" step="100" value="5000" /></div></div>
+            </div>
+            <div class="form-group"><label>Dispositivos / equipos (estado operativo)</label><div id="lista-dispositivos" class="devices-list"></div>
+              <div class="device-add-row"><input type="text" id="nuevo-disp-nombre" placeholder="Ej. Contenedor PET / Báscula" /><select id="nuevo-disp-estado"><option value="sirve">Sirve</option><option value="parcial">Mantenimiento</option><option value="no_sirve">No sirve</option></select><input type="number" id="nuevo-disp-costo" min="0" step="50" placeholder="Costo $" /><button type="button" class="btn btn-secondary" id="btn-agregar-disp">+ Equipo</button></div></div>
+            <div class="form-group"><label for="uso-principal">Destino principal de PET y residuos</label><select id="uso-principal"><option value="venta_acopio">Acopio / valorización de PET y reciclables</option><option value="reutilizacion_interna">Reutilización interna y composta</option><option value="donacion_comunidad">Donación / programas comunitarios</option></select></div>
+            <div class="form-group"><label for="meta-separacion">Meta de mejora en recuperación de PET y reciclables (%)</label><input type="range" id="meta-separacion" min="0" max="30" step="5" value="15" /><small class="hint-text" id="texto-meta-separacion">Mejora proyectada: +15% en recuperación efectiva.</small></div>
+            <button type="submit" class="btn btn-primary">Guardar Registro</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Resultados: Residuos, PET y Retorno</h2>
+          <p id="resumen-poblacion" class="muted-text"></p>
+          <div class="per-person-box" id="detalle-por-persona"></div>
+          <div class="metrics-grid">
+            <div class="metric-box"><div class="label">Total Semanal</div><div class="value" id="prom-semana">0 kg</div><div class="sub" id="prom-dia">0 kg / día</div></div>
+            <div class="metric-box"><div class="label">PET / Plástico (Semanal)</div><div class="value" id="pet-semana">0 kg</div><div class="sub" id="pet-mes-ano">0 kg/mes · 0 kg/año</div></div>
+            <div class="metric-box"><div class="label">Total Mensual</div><div class="value" id="prom-mes">0 kg</div><div class="sub" id="sub-mes-extra">Incluye días extra</div></div>
+            <div class="metric-box"><div class="label">Total Anual</div><div class="value" id="prom-ano">0 kg</div><div class="sub" id="reciclable-pct">0% recuperable</div></div>
+          </div>
+          <div class="info-strip" id="resumen-inversiones-dispositivos"></div>
+          <h3 class="section-subtitle">Usos prácticos de PET y residuos</h3><ul class="uses-list" id="usos-conseguidos"></ul>
+          <h3 class="section-subtitle">Desglose por material</h3><ul class="breakdown-list" id="desglose-materiales"></ul>
+        </div>
+      </div>
+    </section>
+    <section id="view-ambos" class="view"><div class="card"><h2>Tablero Combinado: Agua + Residuos y PET</h2><p class="muted-text">Resumen conjunto de agua, PET/residuos y estimación económica para el espacio configurado.</p><div id="contenido-combinado"></div></div></section>
+    <section id="view-admin" class="view">
+      <div id="admin-login-panel" class="card admin-login-box">
+        <h2>Acceso Admin · Ecoo Hogar</h2><p class="muted-text">Panel separado para consultar registros guardados, filtrar y exportar datos.<br><strong>Demo:</strong> <code>admin_residuos</code> / <code>Recicla2026#</code></p>
+        <form id="form-admin-login">
+          <div class="form-group"><label for="admin-user">Usuario</label><input type="text" id="admin-user" placeholder="admin_residuos" required /></div>
+          <div class="form-group"><label for="admin-pass">Contraseña</label><input type="password" id="admin-pass" placeholder="Contraseña" required /></div>
+          <button type="submit" class="btn btn-primary">Entrar al Panel Admin</button><p id="admin-error" class="error-msg">Usuario o contraseña incorrectos.</p>
+        </form>
+      </div>
+      <div id="admin-dashboard" style="display: none;">
+        <div class="card">
+          <div class="admin-toolbar"><div><h2>Panel Admin (<span id="admin-nombre-display"></span>)</h2><p class="muted-text" style="margin-bottom:0;">Consolidado de espacios registrados, PET, equipos e inversiones</p></div>
+          <div class="toolbar-actions"><button type="button" class="btn btn-export" id="btn-export-csv">Exportar CSV (JOIN Agua+Residuos)</button><button type="button" class="btn btn-secondary" id="btn-export-json">Exportar JSON</button><button type="button" class="btn btn-danger" id="btn-logout-admin">Cerrar sesión admin</button></div></div>
+          <div class="metrics-grid" id="admin-totales"></div>
+          <div class="grid-3" style="max-width:960px; margin-bottom:14px;">
+            <div class="form-group" style="margin-bottom:0;"><label for="filtro-tipo-join">Tipo de Consulta SQL JOIN</label><select id="filtro-tipo-join"><option value="LEFT" selected>LEFT JOIN (Todos los espacios)</option><option value="INNER">INNER JOIN (Solo con Agua + Residuos)</option></select></div>
+            <div class="form-group" style="margin-bottom:0;"><label for="filtro-tipo-admin">Filtrar por tipo de espacio</label><select id="filtro-tipo-admin"><option value="TODOS">Todos los espacios</option><option value="hogar">Hogar / Vivienda</option><option value="parque">Parque / Área Verde</option><option value="centro_comercial">Centro Comercial / Plaza</option><option value="escuela">Escuela / Institución Educativa</option><option value="oficina">Oficina / Sucursal</option><option value="otro">Otro espacio</option></select></div>
+            <div class="form-group" style="margin-bottom:0;"><label for="filtro-escuela">Filtrar por registro</label><select id="filtro-escuela"><option value="TODAS">Todos los registros</option></select></div>
+          </div>
+          <div id="admin-detalle-persona" class="per-person-box"></div><div id="admin-detalle-extra" class="info-strip"></div>
+          <div class="table-wrap"><table><thead><tr><th>Espacio</th><th>Tipo</th><th>Estado JOIN</th><th>Presencia / Extras</th><th>Usuarios/día</th><th>Residuos (Sem)</th><th>Agua Estimada (Mes)</th><th>Inversión / Retorno</th><th>Equipos</th><th>Acción</th></tr></thead><tbody id="tabla-escuelas-body"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+<div id="modal-post-login-v12" class="post-login-modal-v12" role="dialog" aria-modal="true" aria-labelledby="modal-v12-titulo">
+      <div class="post-login-card-v12">
+        <div class="card-head-flex">
+          <div>
+            <h2 id="modal-v12-titulo" style="margin:0; border:none; padding:0;">Configuración inicial</h2>
+            <p id="modal-v12-sub" class="muted-text" style="margin:4px 0 0;">Ingresa la información requerida según tu elección.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-cerrar-modal-v12">Cerrar</button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background:#ffffff; border:1.5px solid #bae6fd; border-radius:14px; padding:10px 14px; margin:10px 0;">
+            <svg class="mascot-svg" viewBox="0 0 220 155" width="175" height="125" xmlns="http://www.w3.org/2000/svg" aria-label="Peti-Goti: Goti de Agua y Peti de PET">
+  <ellipse cx="110" cy="144" rx="74" ry="8" fill="rgba(15, 23, 42, 0.12)"/>
+
+  <!-- GOTI: Gotita de Agua -->
+  <g class="char-goti" transform="translate(12, 16)">
+    <path d="M44 12 C44 12 12 54 12 78 C12 98 26 110 44 110 C62 110 76 98 76 78 C76 54 44 12 44 12 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3.5"/>
+    <path d="M26 64 C22 72 22 81 26 88" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="33" cy="70" r="5.5" fill="#0f172a"/>
+    <circle cx="35" cy="68" r="2" fill="#ffffff"/>
+    <circle cx="55" cy="70" r="5.5" fill="#0f172a"/>
+    <circle cx="57" cy="68" r="2" fill="#ffffff"/>
+    <path d="M36 81 Q44 89 52 81" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M44 14 Q60 3 72 13 Q58 22 44 14 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+    <text x="44" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">GOTI 💧</text>
+  </g>
+
+  <!-- Conexión central -->
+  <circle cx="110" cy="74" r="13" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+  <text x="110" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e">&amp;</text>
+
+  <!-- PETI: Botella PET -->
+  <g class="char-peti" transform="translate(128, 14)">
+    <rect x="26" y="4" width="24" height="10" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+    <rect x="29" y="14" width="18" height="8" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+    <path d="M24 22 L52 22 L60 36 V104 Q60 112 52 112 H24 Q16 112 16 104 V36 Z" fill="#e0f2fe" fill-opacity="0.88" stroke="#0284c7" stroke-width="3.5"/>
+    <rect x="20" y="54" width="36" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="29" cy="67" r="4.5" fill="#0f172a"/>
+    <circle cx="30.5" cy="65.5" r="1.5" fill="#ffffff"/>
+    <circle cx="47" cy="67" r="4.5" fill="#0f172a"/>
+    <circle cx="48.5" cy="65.5" r="1.5" fill="#ffffff"/>
+    <path d="M32 77 Q38 83 44 77" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <text x="38" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">PETI 🍾</text>
+  </g>
+</svg>
+            <div style="font-size:0.84rem; font-weight:700; color:#0f172a; margin-top:4px;">💧 Goti (Agua) &amp; 🍾 Peti (PET)</div>
+          </div>
+        <form id="form-modal-v12" style="margin-top:10px;">
+          <div id="bloque-modal-agua" class="bloque-agua-bonito" style="padding:14px; margin-bottom:12px;">
+            <h3 class="section-subtitle" style="margin-top:0;">💧 Agua (Goti)</h3>
+            <div class="grid-3">
+              <div class="form-group"><label for="m12-banos">Baños / módulos sanitarios *</label><input type="number" id="m12-banos" min="1" placeholder="Ej. 2" /></div>
+              <div class="form-group"><label for="m12-personas">Personas / usuarios diarios *</label><input type="number" id="m12-personas" min="1" placeholder="Ej. 4" /></div>
+              <div class="form-group"><label for="m12-dias-agua">Días de uso / semana</label><select id="m12-dias-agua"><option value="5">5 días</option><option value="6">6 días</option><option value="7" selected>7 días</option></select></div>
+            </div>
+            <div class="grid-2" style="margin-bottom:0;">
+              <div class="form-group" style="margin-bottom:0;"><label for="m12-pago">¿Cuál es el pago del recibo de agua? ($ MXN) *</label><input type="number" id="m12-pago" min="0" step="0.01" placeholder="Ej. 500" /></div>
+              <div class="form-group" style="margin-bottom:0;"><label for="m12-lavadoras">Cantidad de lavadoras o equipos de lavado *</label><input type="number" id="m12-lavadoras" min="0" placeholder="Ej. 1" /></div>
+            </div>
+          </div>
+
+          <div id="bloque-modal-pet" class="bloque-pet-bonito" style="padding:14px; margin-bottom:12px;">
+            <h3 class="section-subtitle" style="margin-top:0;">🍾 Residuos y PET (Peti)</h3>
+            <div class="grid-3">
+              <div class="form-group"><label for="m12-alumnos">Habitantes / Visitantes / Alumnos *</label><input type="number" id="m12-alumnos" min="0" placeholder="Ej. 4" /></div>
+              <div class="form-group"><label for="m12-personal">Personal / Staff / Apoyo *</label><input type="number" id="m12-personal" min="0" placeholder="Ej. 0" /></div>
+              <div class="form-group"><label for="m12-asistencia">Presencia / Afluencia (%) *</label><input type="number" id="m12-asistencia" min="1" max="100" placeholder="Ej. 85" /></div>
+            </div>
+            <div class="grid-2" style="margin-bottom:0;">
+              <div class="form-group" style="margin-bottom:0;"><label for="m12-inversion">Inversión en acopio / PET ($ MXN) *</label><input type="number" id="m12-inversion" min="0" step="100" placeholder="Ej. 5000" /></div>
+              <div class="form-group" style="margin-bottom:0;"><label for="m12-meta">Meta de mejora en recuperación de PET y reciclables (%) *</label><input type="number" id="m12-meta" min="0" max="30" step="5" placeholder="Ej. 15" /></div>
+            </div>
+          </div>
+
+          <div class="modal-mascota-header" id="modal-v12-mascota-bar"><span id="modal-v12-mascota-badge" class="llamativo-pill">⚡ Goti &amp; Peti</span><span id="modal-v12-mascota-msg" class="modal-mascota-texto">Goti revisa tu agua y Peti calcula tu PET.</span></div>
+          <div id="m12-preview-calc" class="info-strip preview-bonito" style="margin-top:12px; margin-bottom:12px;"></div>
+          <div id="bloque-guia-tiempo-post-login" class="guia-tiempo-box">
+            <div class="guia-tiempo-header">
+              <div>
+                <strong style="color:#92400e;">🧭 Guía de ahorro, contaminación y tiempo personalizado</strong>
+                <div class="muted-text" style="margin:0;">Consulta lo que contamina y ahorra por persona y en el tiempo que tú elijas.</div>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="gt-unidad-tiempo">Periodo de tiempo</label>
+                <select id="gt-unidad-tiempo">
+                  <option value="dia">Día</option>
+                  <option value="semana">Semana</option>
+                  <option value="mes" selected>Mes</option>
+                  <option value="ano">Año</option>
+                  <option value="personalizado">Otro tiempo (indicar cantidad)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="gt-cantidad-tiempo">Cantidad de tiempo</label>
+                <input type="number" id="gt-cantidad-tiempo" min="1" max="3650" value="1" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="gt-base-personalizado">Si eliges "Otro tiempo", ¿qué es?</label>
+                <select id="gt-base-personalizado">
+                  <option value="dias">Días</option>
+                  <option value="semanas">Semanas</option>
+                  <option value="meses" selected>Meses</option>
+                  <option value="anos">Años</option>
+                </select>
+              </div>
+            </div>
+            <div id="gt-resultados-dinamicos" class="guia-tiempo-grid"></div>
+            <ul id="gt-guia-consejos" class="guia-consejos-lista"></ul>
+          </div>
+
+          <div class="action-row" style="justify-content:flex-end;">
+            
+            <button type="submit" class="btn btn-primary" style="width:auto;">Registrar datos</button>
+          </div>
+        </form>
+        <div id="cierre-aplicar-datos" class="cierre-aplicar-box">
+          <div class="cierre-aplicar-logo">🏠</div>
+          <div><svg class="mascot-svg" viewBox="0 0 220 155" width="175" height="125" xmlns="http://www.w3.org/2000/svg" aria-label="Peti-Goti: Goti de Agua y Peti de PET">
+  <ellipse cx="110" cy="144" rx="74" ry="8" fill="rgba(15, 23, 42, 0.12)"/>
+
+  <!-- GOTI: Gotita de Agua -->
+  <g class="char-goti" transform="translate(12, 16)">
+    <path d="M44 12 C44 12 12 54 12 78 C12 98 26 110 44 110 C62 110 76 98 76 78 C76 54 44 12 44 12 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3.5"/>
+    <path d="M26 64 C22 72 22 81 26 88" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="33" cy="70" r="5.5" fill="#0f172a"/>
+    <circle cx="35" cy="68" r="2" fill="#ffffff"/>
+    <circle cx="55" cy="70" r="5.5" fill="#0f172a"/>
+    <circle cx="57" cy="68" r="2" fill="#ffffff"/>
+    <path d="M36 81 Q44 89 52 81" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M44 14 Q60 3 72 13 Q58 22 44 14 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+    <text x="44" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">GOTI 💧</text>
+  </g>
+
+  <!-- Conexión central -->
+  <circle cx="110" cy="74" r="13" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+  <text x="110" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e">&amp;</text>
+
+  <!-- PETI: Botella PET -->
+  <g class="char-peti" transform="translate(128, 14)">
+    <rect x="26" y="4" width="24" height="10" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+    <rect x="29" y="14" width="18" height="8" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+    <path d="M24 22 L52 22 L60 36 V104 Q60 112 52 112 H24 Q16 112 16 104 V36 Z" fill="#e0f2fe" fill-opacity="0.88" stroke="#0284c7" stroke-width="3.5"/>
+    <rect x="20" y="54" width="36" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="29" cy="67" r="4.5" fill="#0f172a"/>
+    <circle cx="30.5" cy="65.5" r="1.5" fill="#ffffff"/>
+    <circle cx="47" cy="67" r="4.5" fill="#0f172a"/>
+    <circle cx="48.5" cy="65.5" r="1.5" fill="#ffffff"/>
+    <path d="M32 77 Q38 83 44 77" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <text x="38" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">PETI 🍾</text>
+  </g>
+</svg></div>
+          <div class="cierre-aplicar-eslogan">⚡ "¡Menos gotas perdidas, más botellas que suman!"</div>
+          <div class="cierre-aplicar-despedida" id="cierre-aplicar-despedida-txt">Regresa pronto, mi pequeño ayudante del planeta.</div>
+          <div class="cierre-aplicar-fecha" id="cierre-aplicar-fecha-txt"></div>
+          <div class="action-row" style="justify-content:center; margin-top:14px;">
+            <button type="button" class="btn btn-primary" style="width:auto;" id="btn-regresar-registro-rapido">Ir al registro rápido</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer-final"><div><strong>🏠 Ecoo Hogar</strong><br><span>Propuesta educativa y ambiental</span></div><div>Los cálculos son estimaciones. Para presupuesto oficial se recomienda pesaje real por 2 semanas.</div><div><span class="footer-pill">Hecho para niños, maestros y familias</span></div></footer>
+
+  <script>
+    // ECOO HOGAR - Plataforma Ambiental con Simulación de JOIN
+    const SINGLE_ADMIN = { username: "admin_residuos", password: "Recicla2026#", displayName: "Admin Ecoo Hogar" };
+    const STORAGE_KEY_REGISTROS = "plataforma_ambiental_registros_v1";
+    const STORAGE_KEY_SESION = "plataforma_ambiental_sesion_v1";
+    const WATER_PROFILES = {
+      hogar: { label: "Hogar / Vivienda", litrosPersonaDia: 55, litrosBanoDia: 25, ahorroFactor: 0.25, reusoDescripcion: "Riego de plantas, limpieza de pisos/patios y descarga sanitaria." },
+      parque: { label: "Parque / Área Verde", litrosPersonaDia: 12, litrosBanoDia: 45, ahorroFactor: 0.30, reusoDescripcion: "Riego de áreas verdes, jardineras y lavado de zonas comunes." },
+      centro_comercial: { label: "Centro Comercial / Plaza", litrosPersonaDia: 18, litrosBanoDia: 60, ahorroFactor: 0.28, reusoDescripcion: "Sanitarios, limpieza de pasillos/estacionamiento y riego ornamental." },
+      escuela: { label: "Escuela / Institución Educativa", litrosPersonaDia: 20, litrosBanoDia: 40, ahorroFactor: 0.26, reusoDescripcion: "Sanitarios, áreas verdes escolares y limpieza de patios/talleres." },
+      oficina: { label: "Oficina / Sucursal", litrosPersonaDia: 22, litrosBanoDia: 35, ahorroFactor: 0.24, reusoDescripcion: "Sanitarios, limpieza de áreas operativas y jardinería." },
+      otro: { label: "Otro espacio", litrosPersonaDia: 20, litrosBanoDia: 40, ahorroFactor: 0.25, reusoDescripcion: "Limpieza general, sanitarios y mantenimiento de áreas." }
+    };
+    const SPACE_PROFILES = {
+      hogar: { label: "Hogar / Vivienda", kgUsuarioDia: 0.45, kgPersonalDia: 0.45, diasAno: 365, materials: { pet: { nombre: "PET / Plástico", share: 0.22, reciclable: true, precioKg: 4.2 }, papel: { nombre: "Papel", share: 0.14, reciclable: true, precioKg: 2.5 }, carton: { nombre: "Cartón", share: 0.14, reciclable: true, precioKg: 1.8 }, organico: { nombre: "Orgánico", share: 0.36, reciclable: true, precioKg: 0.8 }, otros: { nombre: "Otros", share: 0.14, reciclable: false, precioKg: 0 } } },
+      parque: { label: "Parque / Área Verde", kgUsuarioDia: 0.12, kgPersonalDia: 0.25, diasAno: 365, materials: { pet: { nombre: "PET / Envases plásticos", share: 0.28, reciclable: true, precioKg: 4.2 }, papel: { nombre: "Papel / Envolturas", share: 0.10, reciclable: true, precioKg: 2.0 }, carton: { nombre: "Cartón", share: 0.08, reciclable: true, precioKg: 1.8 }, organico: { nombre: "Orgánico / Poda", share: 0.40, reciclable: true, precioKg: 0.9 }, otros: { nombre: "Otros", share: 0.14, reciclable: false, precioKg: 0 } } },
+      centro_comercial: { label: "Centro Comercial / Plaza", kgUsuarioDia: 0.18, kgPersonalDia: 0.28, diasAno: 365, materials: { pet: { nombre: "PET / Plástico", share: 0.25, reciclable: true, precioKg: 4.2 }, papel: { nombre: "Papel", share: 0.15, reciclable: true, precioKg: 2.5 }, carton: { nombre: "Cartón", share: 0.28, reciclable: true, precioKg: 2.1 }, organico: { nombre: "Orgánico", share: 0.18, reciclable: true, precioKg: 0.8 }, otros: { nombre: "Otros", share: 0.14, reciclable: false, precioKg: 0 } } },
+      escuela: { label: "Escuela / Institución Educativa", kgUsuarioDia: 0.14, kgPersonalDia: 0.22, diasAno: 190, materials: { pet: { nombre: "PET / Plástico", share: 0.22, reciclable: true, precioKg: 4.2 }, papel: { nombre: "Papel", share: 0.25, reciclable: true, precioKg: 2.5 }, carton: { nombre: "Cartón", share: 0.16, reciclable: true, precioKg: 1.8 }, organico: { nombre: "Orgánico", share: 0.23, reciclable: true, precioKg: 0.8 }, otros: { nombre: "Otros", share: 0.14, reciclable: false, precioKg: 0 } } },
+      oficina: { label: "Oficina / Sucursal", kgUsuarioDia: 0.14, kgPersonalDia: 0.22, diasAno: 250, materials: { pet: { nombre: "PET / Plástico", share: 0.20, reciclable: true, precioKg: 4.0 }, papel: { nombre: "Papel", share: 0.32, reciclable: true, precioKg: 2.8 }, carton: { nombre: "Cartón", share: 0.18, reciclable: true, precioKg: 1.9 }, organico: { nombre: "Orgánico", share: 0.16, reciclable: true, precioKg: 0.8 }, otros: { nombre: "Otros", share: 0.14, reciclable: false, precioKg: 0 } } },
+      otro: { label: "Otro espacio", kgUsuarioDia: 0.14, kgPersonalDia: 0.22, diasAno: 240, materials: { pet: { nombre: "PET / Plástico", share: 0.22, reciclable: true, precioKg: 4.2 }, papel: { nombre: "Papel", share: 0.20, reciclable: true, precioKg: 2.5 }, carton: { nombre: "Cartón", share: 0.16, reciclable: true, precioKg: 1.8 }, organico: { nombre: "Orgánico", share: 0.28, reciclable: true, precioKg: 0.8 }, otros: { nombre: "Otros", share: 0.14, reciclable: false, precioKg: 0 } } }
+    };
+    const CONSUMO_EQUIPO_LAVADO = { convencional: 100, ecologica: 60, ahorradora: 50 };
+    let usuarioActual = null; let isAdminAuthenticated = false;
+    let edadesDetalladas = []; let equiposLavado = [];
+    let datosAgua = { banos: 0, personas: 0, diasSemana: 7, pago: 0, tipoPago: "mensual" };
+    let ultimaSimulacionAgua = null;
+    let dispositivosActuales = [
+      { id: "d-1", nombre: "Estación de acopio / contenedores", estado: "sirve", costo: 2400 },
+      { id: "d-2", nombre: "Báscula de control", estado: "sirve", costo: 1800 },
+      { id: "d-3", nombre: "Compactadora / trituradora", estado: "no_sirve", costo: 3500 }
+    ];
+    function escapeHtml(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+    const fmtKg = n => `${Number(n || 0).toFixed(1)} kg`;
+    const fmtKgDet = n => `${Number(n || 0).toFixed(3)} kg`;
+    const fmtMoney = n => `$${Number(n || 0).toLocaleString("es-MX", { maximumFractionDigits: 0 })}`;
+    const AYUDA_POR_ESPACIO = {
+      hogar: { icono: "🏠", titulo: "Hogar / Vivienda", texto: "Aquí cuentas lo de tu casa. No es una escuela, es tu familia y tu consumo diario.", tips: ["Cuenta a todas las personas que viven ahí, aunque no estén todo el día.", "Si tienes 1 baño, pon 1. No pongas los de tus vecinos.", "La lavadora cuenta mucho: si lavas 4 veces por semana, pon 4."], ejemplo: "💡 Ejemplo Hogar: Familia de 4, 2 baños, 1 lavadora, 4 cargas/semana = ~3,600 L/mes aprox.", checklist: ["✓ ¿Contaste a todos los que viven en casa?", "✓ ¿Pusiste los baños reales de tu casa?", "✓ ¿Pusiste cuántas veces lavas a la semana?"], errorComun: "⚠️ Error común en Hogar: Poner 500 personas. Eso es de escuela, no de casa. En casa son 3, 4, 5 personas.", placeholderNombre: "Ej. Casa de Laura / Depto 302", ayudaAgua: "💧 En Hogar: El agua se va más en regadera, cocina y lavadora. Si puedes, detalla edad por persona.", ayudaResiduos: "♻️ En Hogar: Lo que más pesa es orgánico (comida) y PET (botellas). Separa eso primero." },
+      parque: { icono: "🌳", titulo: "Parque / Área Verde", texto: "Aquí no cuentas habitantes, cuentas visitantes por día y personal de limpieza.", tips: ["Visitantes = personas que pasan por el parque al día, no las que viven cerca.", "Los fines de semana sube mucho, por eso pon días extra.", "El orgánico aquí es hojas y poda, no comida de casa."], ejemplo: "💡 Ejemplo Parque: 300 visitantes/día, 3 personal, 7 días = ~270 kg/semana, mucho PET.", checklist: ["✓ ¿Pusiste visitantes por día, no habitantes?", "✓ ¿Pusiste días extra de fin de semana?", "✓ ¿Contaste al personal de limpieza?"], errorComun: "⚠️ Error común en Parque: Poner asistencia 100%. En parque la gente va y viene, pon 50% a 70%.", placeholderNombre: "Ej. Parque Central / Área Verde Norte", ayudaAgua: "💧 En Parque: El agua se va en riego y baños públicos.", ayudaResiduos: "♻️ En Parque: Lo que más hay es PET y orgánico de poda. Pon contenedores PET cerca de bancas." },
+      centro_comercial: { icono: "🛍️", titulo: "Centro Comercial / Plaza", texto: "Aquí lo importante es la afluencia: cuánta gente entra, no cuántos trabajan ahí.", tips: ["Visitantes = clientes por día. Personal = empleados + limpieza.", "Los sábados y domingos son días pico, ponlos en días extra.", "El cartón aquí pesa muchísimo por las cajas de tiendas."], ejemplo: "💡 Ejemplo Plaza: 2,000 visitantes/día, 80 personal = ~2,800 kg/semana, mucho cartón y PET.", checklist: ["✓ ¿Separaste visitantes y personal?", "✓ ¿Pusiste días pico (sáb/dom)?", "✓ ¿Contaste el cartón de locales?"], errorComun: "⚠️ Error común en Plaza: Poner solo empleados y olvidar visitantes. Los visitantes generan el 80%.", placeholderNombre: "Ej. Plaza Centro / Locales Planta Baja", ayudaAgua: "💧 En Plaza: El agua se va en sanitarios y limpieza de pasillos. Cuenta módulos sanitarios, no locales.", ayudaResiduos: "♻️ En Plaza: Cartón y PET son oro. Pide a locales que separen cartón limpio." },
+      escuela: { icono: "🏫", titulo: "Escuela / Institución Educativa", texto: "Aquí cuentas alumnos + personal que sí asisten. Los que faltan no generan basura ese día.", tips: ["Alumnos = total inscritos. Asistencia = % que sí va. Ej. 500 al 85% = 425 presentes.", "Si tienes taller los sábados, ponlo en días extra.", "El papel aquí pesa mucho por tareas y exámenes."], ejemplo: "💡 Ejemplo Escuela: 500 alumnos, 50 personal, 88% asistencia, 5 días = ~380 kg/semana.", checklist: ["✓ ¿Pusiste alumnos inscritos, no solo un salón?", "✓ ¿Pusiste tu % de asistencia real?", "✓ ¿Pusiste días extra como kermés o taller?"], errorComun: "⚠️ Error común en Escuela: Poner asistencia 100%. Nadie tiene 100%. Si faltan pocos, pon 88% o 90%.", placeholderNombre: "Ej. CBTis No. 120 / Escuela Primaria Benito Juárez", ayudaAgua: "💧 En Escuela: El agua se va en baños y limpieza de patios. Cuenta baños reales, no salones.", ayudaResiduos: "♻️ En Escuela: Papel, PET y orgánico de lunch. Haz composta con el orgánico del comedor." },
+      oficina: { icono: "🏢", titulo: "Oficina / Sucursal", texto: "Aquí cuentas empleados + visitantes que van a la oficina. No cuentas clientes de toda la empresa.", tips: ["Personal = empleados de esa sucursal, no de toda la empresa.", "Visitantes = clientes que entran a esa oficina al día.", "El papel aquí es lo que más pesa: impresiones, archivos."], ejemplo: "💡 Ejemplo Oficina: 40 empleados, 20 visitantes/día = ~65 kg/semana, mucho papel.", checklist: ["✓ ¿Contaste solo tu sucursal?", "✓ ¿Pusiste días reales que abren? (5 o 6)", "✓ ¿Contaste papel de oficina?"], errorComun: "⚠️ Error común en Oficina: Poner 7 días si solo abren de lunes a viernes. Pon 5 días.", placeholderNombre: "Ej. Oficina Centro / Sucursal Norte", ayudaAgua: "💧 En Oficina: El agua es de baños y limpieza. Si tienen cafetera, eso también cuenta.", ayudaResiduos: "♻️ En Oficina: Papel y PET de botellas. Pon un contenedor de papel junto a la impresora." },
+      otro: { icono: "📍", titulo: "Otro espacio", texto: "Si tu lugar no está en la lista, elige este y describe bien qué lugar es.", tips: ["Escribe en el nombre qué lugar es: Ej. Iglesia, Gimnasio, Mercado.", "Piensa: ¿la gente vive ahí, visita o trabaja ahí?", "Si no sabes un dato, deja el que ya viene, es un promedio."], ejemplo: "💡 Ejemplo Otro: Mercado con 150 visitantes/día = ~180 kg/semana.", checklist: ["✓ Escribiste qué lugar es en el nombre?", "✓ ¿Pusiste un número aproximado?", "✓ ¿Elegiste días reales?"], errorComun: "⚠️ Error común: Dejar el nombre en blanco o poner 'Otro'. Escribe qué lugar es para que el Admin lo entienda.", placeholderNombre: "Ej. Iglesia San José / Gimnasio / Mercado", ayudaAgua: "💧 En Otro espacio: Piensa dónde se usa más agua: baños, limpieza o riego.", ayudaResiduos: "♻️ En Otro espacio: Piensa qué tiran más: ¿PET, papel, orgánico o cartón?" }
+    };
+    function actualizarAyudaEspacio(espacio) {
+      const a = AYUDA_POR_ESPACIO[espacio] || AYUDA_POR_ESPACIO.otro;
+      if (document.getElementById("ayuda-espacio-icono")) {
+        document.getElementById("ayuda-espacio-icono").textContent = a.icono;
+        document.getElementById("ayuda-espacio-titulo").textContent = a.titulo;
+        document.getElementById("ayuda-espacio-texto").textContent = a.texto;
+        document.getElementById("ayuda-espacio-tips").innerHTML = a.tips.map(t => `<li>${t}</li>`).join("");
+        document.getElementById("ayuda-espacio-ejemplo").textContent = a.ejemplo;
+      }
+      if (document.getElementById("ayuda-form-icono")) {
+        document.getElementById("ayuda-form-icono").textContent = a.icono;
+        document.getElementById("ayuda-form-titulo").textContent = `Estás registrando: ${a.titulo}`;
+        document.getElementById("ayuda-form-texto").textContent = a.ayudaResiduos;
+        document.getElementById("ayuda-form-checklist").innerHTML = a.checklist.map(c => `<span class="check-item">${c}</span>`).join("");
+        document.getElementById("ayuda-form-error").textContent = a.errorComun;
+        document.getElementById("nombre-escuela").placeholder = a.placeholderNombre;
+      }
+      if (document.getElementById("ayuda-agua-texto")) {
+        document.getElementById("ayuda-agua-icono").textContent = a.icono;
+        document.getElementById("ayuda-agua-texto").textContent = a.ayudaAgua;
+      }
+    }
+    function obtenerGrupoEdad(edad) { const n = Number(edad) || 18; if (n <= 12) return { theme: "theme-kids", label: `Infantil (${n} años)` }; if (n <= 17) return { theme: "theme-youth", label: `Juvenil (${n} años)` }; return { theme: "theme-adult", label: `Adulto (${n} años)` }; }
+    function describirUtilidad(utilidad, espacio) { const espLabel = SPACE_PROFILES[espacio]?.label || "espacio"; if (utilidad === "agua") return `Módulo de Agua configurado para ${espLabel}.`; if (utilidad === "residuos") return `Módulo de Residuos y PET configurado para ${espLabel}.`; return `Módulos de Agua y Residuos/PET activados para ${espLabel}.`; }
+    function sincronizarTextosPorEspacio(espacio) {
+      const wProf = WATER_PROFILES[espacio] || WATER_PROFILES.otro; const sProf = SPACE_PROFILES[espacio] || SPACE_PROFILES.otro;
+      document.getElementById("titulo-agua-espacio").textContent = `Agua · ${wProf.label}`;
+      document.getElementById("desc-agua-espacio").textContent = `Estimación base de ${wProf.litrosPersonaDia} L por persona/día y ${wProf.litrosBanoDia} L por baño/día para ${wProf.label}.`;
+      document.getElementById("bloque-detalle-edades").style.display = espacio === "hogar" ? "block" : "none";
+      if (espacio !== "hogar") { edadesDetalladas = []; document.getElementById("camposPersonas").innerHTML = ""; }
+      document.getElementById("titulo-residuos-espacio").textContent = `Residuos y PET · ${sProf.label}`;
+      document.getElementById("desc-residuos-espacio").textContent = `Factor: ${sProf.kgUsuarioDia} kg/día por usuario y ${sProf.kgPersonalDia} kg/día por personal (${sProf.diasAno} días/año).`;
+      const sel = document.getElementById("tipo-institucion"); if (sel.value !== espacio) sel.value = espacio;
+      actualizarAyudaEspacio(espacio);
+    }
+
+    let ayudanteV12 = "ambos";
+    function aplicarEnfoqueMascotaV12(tipo) {
+      ayudanteV12 = tipo;
+      document.querySelectorAll(".mascot-svg").forEach(svg => {
+        svg.classList.remove("focus-goti", "focus-peti", "focus-ambos");
+        svg.classList.add(`focus-${tipo}`);
+      });
+      document.querySelectorAll(".ayudante-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.ayudante === tipo);
+      });
+      const saludo = document.getElementById("mascot-v12-saludo");
+      if (saludo) {
+        if (tipo === "goti") saludo.innerHTML = "<strong>Goti (Agua):</strong> Revisa baños, personas, cobro y lavado.";
+        else if (tipo === "peti") saludo.innerHTML = "<strong>Peti (PET):</strong> Revisa afluencia, inversión, equipos y meta de PET.";
+        else saludo.innerHTML = "<strong>Peti-Goti:</strong> <strong>Goti</strong> apoya en <strong>Agua</strong> y <strong>Peti</strong> en <strong>PET / Residuos</strong>.";
+      }
+    }
+
+
+    function obtenerDiasEquivalentesGuia() {
+      const unidad = document.getElementById("gt-unidad-tiempo")?.value || "mes";
+      const cant = Math.max(1, Number(document.getElementById("gt-cantidad-tiempo")?.value || 1));
+      const basePers = document.getElementById("gt-base-personalizado")?.value || "meses";
+
+      if (unidad === "dia") return { dias: cant, etiqueta: cant === 1 ? "1 día" : `${cant} días` };
+      if (unidad === "semana") return { dias: cant * 7, etiqueta: cant === 1 ? "1 semana" : `${cant} semanas` };
+      if (unidad === "mes") return { dias: cant * 30.4375, etiqueta: cant === 1 ? "1 mes" : `${cant} meses` };
+      if (unidad === "ano") return { dias: cant * 365, etiqueta: cant === 1 ? "1 año" : `${cant} años` };
+
+      const multPers = { dias: 1, semanas: 7, meses: 30.4375, anos: 365 };
+      const diasTotal = cant * (multPers[basePers] || 30.4375);
+      return { dias: diasTotal, etiqueta: `${cant} ${basePers}` };
+    }
+
+    function actualizarGuiaAhorroYContaminacion() {
+      const util = usuarioActual?.utilidad || document.getElementById("user-utilidad")?.value || "ambos";
+      const esp = usuarioActual?.espacio || document.getElementById("user-espacio")?.value || "hogar";
+      const wProf = WATER_PROFILES[esp] || WATER_PROFILES.hogar;
+      const sProf = SPACE_PROFILES[esp] || SPACE_PROFILES.hogar;
+
+      const banos = Math.max(1, Number(document.getElementById("m12-banos")?.value || 2));
+      const personas = Math.max(1, Number(document.getElementById("m12-personas")?.value || 4));
+      const diasAguaSem = Math.max(1, Number(document.getElementById("m12-dias-agua")?.value || 7));
+      const pago = Math.max(0, Number(document.getElementById("m12-pago")?.value || 500));
+      const lavadoras = Math.max(0, Number(document.getElementById("m12-lavadoras")?.value || 1));
+
+      const alumnos = Math.max(0, Number(document.getElementById("m12-alumnos")?.value || 0));
+      const personal = Math.max(0, Number(document.getElementById("m12-personal")?.value || 0));
+      const asist = Math.min(100, Math.max(1, Number(document.getElementById("m12-asistencia")?.value || 85))) / 100;
+      const meta = Math.min(30, Math.max(0, Number(document.getElementById("m12-meta")?.value || 15))) / 100;
+
+      const { dias, etiqueta } = obtenerDiasEquivalentesGuia();
+
+      // Agua diaria y por persona
+      const factorUsoSem = diasAguaSem / 7;
+      const litrosDiaTotal = ((personas * wProf.litrosPersonaDia) + (banos * wProf.litrosBanoDia) + (lavadoras * 60 * 4 / 7)) * factorUsoSem;
+      const litrosPorPersonaDia = litrosDiaTotal / Math.max(1, personas);
+      const litrosContaminaPeriodo = litrosDiaTotal * dias;
+      const litrosAhorraPeriodo = litrosContaminaPeriodo * wProf.ahorroFactor;
+      const litrosAhorraPorPersona = litrosAhorraPeriodo / Math.max(1, personas);
+
+      // Dinero estimado del recibo en el periodo elegido
+      const pagoMensualBase = pago > 0 ? pago : Math.max(150, (litrosDiaTotal * 30.4375 / 1000) * 28);
+      const ahorroDineroPeriodo = pagoMensualBase * (dias / 30.4375) * wProf.ahorroFactor;
+
+      // Residuos y PET diarios, por persona y contaminación estimada
+      const genteEfectivaDia = Math.max(1, (alumnos * asist) + (personal * Math.min(1, asist + 0.07)));
+      const kgResiduosDia = ((alumnos * asist) * sProf.kgUsuarioDia) + ((personal * Math.min(1, asist + 0.07)) * sProf.kgPersonalDia);
+      const kgPorPersonaDia = kgResiduosDia / genteEfectivaDia;
+      const petShare = sProf.materials?.pet?.share || 0.22;
+      const kgPetPeriodo = kgResiduosDia * petShare * dias * factorUsoSem;
+      const kgResiduosContaminaPeriodo = kgResiduosDia * dias * factorUsoSem;
+      const kgResiduosPorPersonaPeriodo = kgResiduosContaminaPeriodo / genteEfectivaDia;
+      // Estimación orientativa de CO2e evitado al recuperar/separar (~1.5 kg CO2e por kg de PET/reciclable recuperado)
+      const co2EvitadoKg = kgPetPeriodo * (0.5 + meta) * 1.5;
+
+      const resBox = document.getElementById("gt-resultados-dinamicos");
+      const tipsBox = document.getElementById("gt-guia-consejos");
+      if (!resBox || !tipsBox) return;
+
+      let cardsHtml = "";
+      if (util === "agua" || util === "ambos") {
+        cardsHtml += `
+          <div class="guia-stat-card">
+            <div class="g-lbl">Agua usada / contaminada (${etiqueta})</div>
+            <div class="g-val">${Math.round(litrosContaminaPeriodo).toLocaleString("es-MX")} L</div>
+            <div class="g-sub">~${Math.round(litrosPorPersonaDia).toLocaleString("es-MX")} L por persona/día</div>
+          </div>
+          <div class="guia-stat-card">
+            <div class="g-lbl">Ahorro agua (${etiqueta})</div>
+            <div class="g-val">${Math.round(litrosAhorraPeriodo).toLocaleString("es-MX")} L</div>
+            <div class="g-sub">~${Math.round(litrosAhorraPorPersona).toLocaleString("es-MX")} L/persona · ~$${ahorroDineroPeriodo.toFixed(0)}</div>
+          </div>
+        `;
+      }
+      if (util === "residuos" || util === "ambos") {
+        cardsHtml += `
+          <div class="guia-stat-card">
+            <div class="g-lbl">Residuos / PET (${etiqueta})</div>
+            <div class="g-val">${kgResiduosContaminaPeriodo.toFixed(1)} kg</div>
+            <div class="g-sub">PET: ${kgPetPeriodo.toFixed(1)} kg · ~${kgResiduosPorPersonaPeriodo.toFixed(2)} kg/persona en ${etiqueta}</div>
+          </div>
+          <div class="guia-stat-card">
+            <div class="g-lbl">Impacto / Guía (${etiqueta})</div>
+            <div class="g-val">~${co2EvitadoKg.toFixed(1)} kg CO₂e</div>
+            <div class="g-sub">Potencial de reducción con +${Math.round(meta * 100)}% separación</div>
+          </div>
+        `;
+      }
+      resBox.innerHTML = cardsHtml;
+
+      const guiaItems = [];
+      if (util === "agua" || util === "ambos") {
+        guiaItems.push(`<strong>Goti (Agua en ${etiqueta}):</strong> Cada persona promedia ~${Math.round(litrosPorPersonaDia)} L/día. Reducir fugas, cerrar llaves y juntar cargas puede ahorrar ~${Math.round(litrosAhorraPeriodo).toLocaleString("es-MX")} L en ${etiqueta}.`);
+      }
+      if (util === "residuos" || util === "ambos") {
+        guiaItems.push(`<strong>Peti (PET y contaminación en ${etiqueta}):</strong> Se estiman ${kgResiduosContaminaPeriodo.toFixed(1)} kg de residuos (${kgPetPeriodo.toFixed(1)} kg de PET) en ${etiqueta}, o ~${kgResiduosPorPersonaPeriodo.toFixed(2)} kg por persona. Separar PET limpio reduce la carga en rellenos y ayuda a evitar ~${co2EvitadoKg.toFixed(1)} kg CO₂e.`);
+      }
+      guiaItems.push(`<strong>Tiempo elegido (${etiqueta}):</strong> Cambia el periodo o escribe cualquier número en "Otro tiempo" para ver la proyección exacta.`);
+      tipsBox.innerHTML = guiaItems.map(item => `<li>${item}</li>`).join("");
+    }
+
+    function actualizarPreviewModalV12() {
+      const util = usuarioActual?.utilidad || document.getElementById("user-utilidad")?.value || "ambos";
+      const esp = usuarioActual?.espacio || document.getElementById("user-espacio")?.value || "hogar";
+      const wProf = WATER_PROFILES[esp] || WATER_PROFILES.hogar;
+      const banos = Math.max(1, Number(document.getElementById("m12-banos")?.value || 2));
+      const personas = Math.max(1, Number(document.getElementById("m12-personas")?.value || 4));
+      const diasAgua = Math.max(1, Number(document.getElementById("m12-dias-agua")?.value || 7));
+      const lavadoras = Math.max(0, Number(document.getElementById("m12-lavadoras")?.value || 0));
+
+      const alumnos = Math.max(0, Number(document.getElementById("m12-alumnos")?.value || 0));
+      const personal = Math.max(0, Number(document.getElementById("m12-personal")?.value || 0));
+      const asist = Math.min(100, Math.max(1, Number(document.getElementById("m12-asistencia")?.value || 85)));
+      const inv = Math.max(0, Number(document.getElementById("m12-inversion")?.value || 0));
+      const meta = Math.min(30, Math.max(0, Number(document.getElementById("m12-meta")?.value || 15)));
+
+      const consumoMes = ((personas * wProf.litrosPersonaDia) + (banos * wProf.litrosBanoDia) + (lavadoras * 60 * 4 * 4.33)) * (diasAgua / 7);
+      const resPet = calcularResiduos({
+        tipo: esp,
+        alumnos,
+        personal,
+        asistenciaPct: asist,
+        diasSemana: diasAgua,
+        inversionInicial: inv,
+        dispositivos: dispositivosActuales,
+        metaSeparacionPct: meta
+      });
+
+      const prev = document.getElementById("m12-preview-calc");
+      if (!prev) return;
+      const partes = [];
+      if (util === "agua" || util === "ambos") partes.push(`<strong>Agua/mes:</strong> ${Math.round(consumoMes).toLocaleString("es-MX")} L`);
+      if (util === "residuos" || util === "ambos") partes.push(`<strong>PET/semana:</strong> ${fmtKg(resPet.petSemana)} · <strong>Total/sem:</strong> ${fmtKg(resPet.totalSemana)}`);
+      prev.innerHTML = partes.join(" · ");
+      if (typeof actualizarGuiaAhorroYContaminacion === "function") actualizarGuiaAhorroYContaminacion();
+    }
+
+    function abrirModalPostLoginV12(perfil) {
+      const util = perfil.utilidad || "ambos";
+      const usaAgua = (util === "agua" || util === "ambos");
+      const usaPet = (util === "residuos" || util === "ambos");
+      const bloqueAgua = document.getElementById("bloque-modal-agua");
+      const bloquePet = document.getElementById("bloque-modal-pet");
+      if (bloqueAgua) {
+        bloqueAgua.style.display = usaAgua ? "block" : "none";
+        bloqueAgua.querySelectorAll("input, select").forEach(el => { el.required = false; });
+      }
+      if (bloquePet) {
+        bloquePet.style.display = usaPet ? "block" : "none";
+        bloquePet.querySelectorAll("input, select").forEach(el => { el.required = false; });
+      }
+      const enf = util === "residuos" ? "peti" : (util === "agua" ? "goti" : "ambos");
+      aplicarEnfoqueMascotaV12(enf);
+      const badgeEl = document.getElementById("modal-v12-mascota-badge");
+      const msgEl = document.getElementById("modal-v12-mascota-msg");
+      if (badgeEl && msgEl) {
+        if (enf === "goti") {
+          badgeEl.textContent = "💧 Goti · Agua";
+          msgEl.innerHTML = "<strong>Goti:</strong> Completa los datos de agua para ver consumo y ahorro mensual.";
+        } else if (enf === "peti") {
+          badgeEl.textContent = "🍾 Peti · PET";
+          msgEl.innerHTML = "<strong>Peti:</strong> Completa los datos de tu espacio para ver PET y recuperación.";
+        } else {
+          badgeEl.textContent = "⚡ Goti & Peti";
+          msgEl.innerHTML = "<strong>Goti y Peti:</strong> Completa agua y PET para ver tu resultado combinado.";
+        }
+      }
+      actualizarPreviewModalV12();
+      document.getElementById("modal-post-login-v12")?.classList.add("active");
+    }
+
+    function cerrarModalPostLoginV12() {
+      const m = document.getElementById("modal-post-login-v12");
+      if (m) {
+        m.classList.remove("active");
+        m.style.display = "none";
+      }
+      document.querySelectorAll(".modal-overlay, .post-login-modal-v12").forEach(el => {
+        el.classList.remove("active");
+        el.style.display = "none";
+      });
+    }
+
+    function aplicarPerfilUsuario(perfil) {
+      usuarioActual = perfil; localStorage.setItem(STORAGE_KEY_SESION, JSON.stringify(perfil));
+      const grupo = obtenerGrupoEdad(perfil.edad); document.body.className = grupo.theme;
+      const espLabel = SPACE_PROFILES[perfil.espacio]?.label || "Espacio"; const modLabel = { agua: "Solo Agua", residuos: "Residuos y PET", ambos: "Ambos" }[perfil.utilidad] || "Ambos";
+      document.getElementById("badge-perfil").textContent = `${perfil.nombre} · ${grupo.label} · ${espLabel} · ${modLabel}`;
+      document.getElementById("subtitulo-app").textContent = describirUtilidad(perfil.utilidad, perfil.espacio);
+      sincronizarTextosPorEspacio(perfil.espacio); actualizarSimuladorResiduos();
+      const nav = document.getElementById("main-nav"); nav.style.display = "flex";
+      nav.querySelector('[data-view="agua"]').style.display = perfil.utilidad === "agua" || perfil.utilidad === "ambos" ? "inline-flex" : "none";
+      nav.querySelector('[data-view="residuos"]').style.display = perfil.utilidad === "residuos" || perfil.utilidad === "ambos" ? "inline-flex" : "none";
+      nav.querySelector('[data-view="ambos"]').style.display = perfil.utilidad === "ambos" ? "inline-flex" : "none";
+      mostrarVistaPrincipal(perfil.utilidad === "residuos" ? "residuos" : "agua");
+    }
+
+    function abrirVistaAdminParaAdministrador() {
+      if (typeof cerrarModalPostLoginV12 === "function") {
+        cerrarModalPostLoginV12();
+      }
+      const nav = document.getElementById("main-nav");
+      if (nav) {
+        nav.style.display = "flex";
+      }
+      mostrarVistaPrincipal("admin");
+      if (!isAdminAuthenticated) {
+        const loginPanel = document.getElementById("admin-login-panel");
+        const dashPanel = document.getElementById("admin-dashboard");
+        if (loginPanel) loginPanel.style.display = "block";
+        if (dashPanel) dashPanel.style.display = "none";
+        document.getElementById("admin-user")?.focus();
+      } else {
+        renderAdminPanel();
+      }
+    }
+
+    function mostrarVistaPrincipal(nombreVista) {
+      document.querySelectorAll("#main-nav .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === nombreVista));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${nombreVista}`));
+      document.body.classList.toggle("admin-vista-activa", nombreVista === "admin");
+      if (nombreVista === "ambos") renderVistaCombinada();
+      if (nombreVista === "admin") { if (isAdminAuthenticated) renderAdminPanel(); else { const lp = document.getElementById("admin-login-panel"); const dp = document.getElementById("admin-dashboard"); if (lp) lp.style.display = "block"; if (dp) dp.style.display = "none"; } }
+    }
+    document.getElementById("user-edad").addEventListener("input", e => {
+      const grp = obtenerGrupoEdad(e.target.value).label.split(" ")[0];
+      document.getElementById("preview-estilo-edad").textContent = `🎨 Estilo: ${grp}`;
+    });
+    ["user-utilidad", "user-espacio"].forEach(id => { document.getElementById(id).addEventListener("change", () => { const util = document.getElementById("user-utilidad").value; const esp = document.getElementById("user-espacio").value; document.getElementById("preview-utilidad").textContent = describirUtilidad(util, esp); if (id === "user-espacio") actualizarAyudaEspacio(esp); }); });
+    const API_BASE_URL = window.location.protocol.startsWith("http") && window.location.port === "3000" ? "/api" : "http://localhost:3000/api";
+    let ultimosRegistrosJoined = [];
+
+    document.getElementById("form-usuario-login").addEventListener("submit", async e => {
+      e.preventDefault();
+      const nombre = document.getElementById("user-nombre")?.value.trim() || "";
+      const edad = Number(document.getElementById("user-edad")?.value);
+      const espacio = document.getElementById("user-espacio")?.value || "hogar";
+      const utilidad = document.getElementById("user-utilidad")?.value || "ambos";
+
+      if (!nombre || isNaN(edad) || edad < 4 || !espacio || !utilidad) {
+        alert("Completa todos los datos requeridos del registro.");
+        return;
+      }
+
+      const fechaRegistroIso = new Date().toISOString();
+      const temaVisual = obtenerGrupoEdad(edad).theme;
+      let idUsuario = `local-${Date.now()}`;
+
+      try {
+        const controller = new AbortController();
+        const timerId = setTimeout(() => controller.abort(), 1500);
+        const resp = await fetch(`${API_BASE_URL}/sesion`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nombre, edad, temaVisual, utilidad }),
+          signal: controller.signal
+        });
+        clearTimeout(timerId);
+        if (resp && resp.ok) {
+          const data = await resp.json();
+          if (data && data.idUsuario) idUsuario = data.idUsuario;
+        }
+      } catch (_) {}
+
+      const perfilActual = {
+        idUsuario,
+        nombre,
+        edad,
+        espacio,
+        utilidad,
+        fechaRegistro: fechaRegistroIso
+      };
+
+      usuarioActual = perfilActual;
+      try { localStorage.setItem(STORAGE_KEY_SESION, JSON.stringify(perfilActual)); } catch (_) {}
+
+      // Guardar también el registro en respaldo local con fecha para que aparezca en el panel Admin
+      const regsActuales = obtenerRegistros();
+      regsActuales.push({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        nombre,
+        tipo: espacio,
+        utilidad,
+        edad,
+        fechaRegistro: fechaRegistroIso,
+        fecha: fechaRegistroIso
+      });
+      guardarRegistros(regsActuales);
+
+      // Abrir la pantallita para los datos de agua / PET sin mostrar la vista larga de módulos detrás
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-login")?.classList.add("active");
+      document.body.classList.remove("admin-vista-activa");
+
+      try {
+        if (typeof abrirModalPostLoginV12 === "function") {
+          abrirModalPostLoginV12(perfilActual);
+        }
+      } catch (_) {}
+
+      const modalEl = document.getElementById("modal-post-login-v12");
+      if (modalEl) {
+        modalEl.style.display = "";
+        modalEl.classList.add("active");
+        modalEl.scrollTop = 0;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.querySelector('#form-modal-v12 button[type="submit"]')?.addEventListener("click", ev => {
+      const f = document.getElementById("form-modal-v12");
+      if (f) {
+        ev.preventDefault();
+        f.dispatchEvent(new Event("submit", { cancelable: true }));
+      }
+    });
+
+    document.getElementById("btn-ir-admin-login")?.addEventListener("click", abrirVistaAdminParaAdministrador);
+    document.getElementById("btn-cambiar-usuario").addEventListener("click", () => { document.getElementById("main-nav").style.display = "none"; document.querySelectorAll(".view").forEach(v => v.classList.remove("active")); document.getElementById("view-login").classList.add("active"); });
+    document.querySelectorAll("#main-nav .tab-btn").forEach(btn => { btn.addEventListener("click", () => mostrarVistaPrincipal(btn.dataset.view)); });
+    document.querySelectorAll(".sub-tab-btn").forEach(btn => { btn.addEventListener("click", () => { const tab = btn.dataset.aguaTab; document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.toggle("active", b === btn)); document.querySelectorAll(".agua-panel").forEach(p => p.classList.toggle("active", p.id === `agua-${tab}`)); if (tab === "resumen") mostrarResumenAgua(); if (tab === "estadisticas") mostrarEstadisticasAgua(); }); });
+    function getEspacioAguaActual() { return usuarioActual?.espacio || document.getElementById("tipo-institucion").value || "hogar"; }
+    function litrosPorEdadHogar(edad) { if (edad <= 3) return 25; if (edad <= 12) return 40; return 60; }
+    function crearCamposPersonas(edadesPrecargadas = null) { const cantidad = Number(document.getElementById("cantidadPersonas").value); const cont = document.getElementById("camposPersonas"); if (!Number.isInteger(cantidad) || cantidad < 1) { alert("Indica un número de personas mayor a 0."); return; } let html = ""; for (let i = 1; i <= cantidad; i++) { const val = edadesPrecargadas?.[i - 1] ?? ""; html += `<div class="dynamic-box"><label for="edad${i}">Persona #${i} — Edad</label><input type="number" id="edad${i}" min="0" value="${val}" placeholder="Ej. 10" /></div>`; } cont.innerHTML = html; }
+    function crearCamposLavadoras(datosPrecargados = null) { const cantidad = Number(document.getElementById("cantidadLavadoras").value); const cont = document.getElementById("camposLavadoras"); if (!Number.isInteger(cantidad) || cantidad < 0) { alert("Indica una cantidad válida."); return; } if (cantidad === 0) { cont.innerHTML = `<p class="muted-text">Sin equipos de lavado.</p>`; return; } let html = ""; for (let i = 1; i <= cantidad; i++) { const item = datosPrecargados?.[i - 1] || {}; html += `<div class="dynamic-box"><strong>Equipo #${i}</strong><div class="grid-3" style="margin-top:8px;"><div><label for="tipoLavadora${i}">Eficiencia</label><select id="tipoLavadora${i}"><option value="convencional" ${item.tipo === "convencional" ? "selected" : ""}>Estándar (100 L)</option><option value="ecologica" ${item.tipo === "ecologica" ? "selected" : ""}>Eficiente (60 L)</option><option value="ahorradora" ${item.tipo === "ahorradora" ? "selected" : ""}>Alta eficiencia (50 L)</option></select></div><div><label for="kilosLitros${i}">Capacidad (kg)</label><input type="number" id="kilosLitros${i}" min="1" value="${item.kilosLitros ?? ""}" placeholder="Ej. 12" /></div><div><label for="cargas${i}">Cargas / semana</label><input type="number" id="cargas${i}" min="0" step="0.5" value="${item.ciclos ?? ""}" placeholder="Ej. 4" /></div></div></div>`; } cont.innerHTML = html; }
+    document.getElementById("btn-ejemplo-agua").addEventListener("click", () => { const esp = getEspacioAguaActual(); document.getElementById("banos").value = esp === "hogar" ? "2" : "6"; document.getElementById("cantidadPersonas").value = esp === "hogar" ? "3" : "250"; document.getElementById("diasUsoAguaSemana").value = esp === "hogar" ? "7" : "6"; document.getElementById("tipoPago").value = "mensual"; document.getElementById("pago").value = esp === "hogar" ? "420" : "2800"; document.getElementById("cantidadLavadoras").value = esp === "hogar" ? "1" : "0"; if (esp === "hogar") { crearCamposPersonas([9, 36, 38]); crearCamposLavadoras([{ tipo: "ecologica", kilosLitros: 12, ciclos: 4 }]); } else { document.getElementById("camposPersonas").innerHTML = ""; crearCamposLavadoras(null); } });
+    function guardarDatosAgua() {
+      const banos = Number(document.getElementById("banos").value); const personas = Number(document.getElementById("cantidadPersonas").value); const diasSemana = Number(document.getElementById("diasUsoAguaSemana").value) || 7; const pagoTexto = document.getElementById("pago").value; const pago = Number(pagoTexto); const tipoPago = document.getElementById("tipoPago").value; const cantidadLavadoras = Number(document.getElementById("cantidadLavadoras").value);
+      if (!Number.isInteger(banos) || banos < 1 || !Number.isInteger(personas) || personas < 1) { alert("Revisa baños y personas."); return; }
+      if (pagoTexto === "" || isNaN(pago) || pago < 0) { alert("Revisa el monto del cobro."); return; }
+      if (!Number.isInteger(cantidadLavadoras) || cantidadLavadoras < 0) { alert("Revisa equipos."); return; }
+      const edadesLeidas = []; for (let i = 1; i <= personas; i++) { const inp = document.getElementById(`edad${i}`); if (inp) { const ed = Number(inp.value); if (inp.value === "" || isNaN(ed) || ed < 0) { alert(`Revisa la edad de la Persona #${i}.`); return; } edadesLeidas.push(ed); } }
+      const nuevosEquipos = []; for (let i = 1; i <= cantidadLavadoras; i++) { const tipo = document.getElementById(`tipoLavadora${i}`)?.value; const capInp = document.getElementById(`kilosLitros${i}`); const cargasInp = document.getElementById(`cargas${i}`); if (!tipo || !capInp || !cargasInp) { alert("Primero crea los campos de equipos."); return; } const kilosLitros = Number(capInp.value); const cargas = Number(cargasInp.value); if (capInp.value === "" || cargasInp.value === "" || isNaN(kilosLitros) || isNaN(cargas) || kilosLitros <= 0 || cargas < 0) { alert(`Revisa Equipo #${i}.`); return; } nuevosEquipos.push({ tipo, kilosLitros, ciclos: cargas, litros: CONSUMO_EQUIPO_LAVADO[tipo] || 100 }); }
+      edadesDetalladas = edadesLeidas; equiposLavado = nuevosEquipos; datosAgua = { banos, personas, diasSemana, pago, tipoPago };
+      const baseAgua = calcularConsumoAguaBase();
+      const nombreEspacioAgua = document.getElementById("nombre-escuela")?.value.trim() || usuarioActual?.nombre || baseAgua.profile.label;
+      fetch(`${API_BASE_URL}/agua`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          idUsuario: usuarioActual?.idUsuario || null,
+          nombreEspacio: nombreEspacioAgua,
+          tipoEspacio: baseAgua.espacio,
+          banos,
+          personas,
+          diasSemana,
+          tipoPago,
+          pago,
+          consumoMensualLts: baseAgua.consumoTotal,
+          ahorroMensualLts: baseAgua.consumoTotal * baseAgua.profile.ahorroFactor
+        })
+      }).then(() => {
+        if (isAdminAuthenticated) renderAdminPanel();
+      }).catch(err => console.warn("Agua guardada localmente (API no disponible):", err));
+      alert("Datos de agua guardados y sincronizados."); mostrarResumenAgua(); mostrarEstadisticasAgua(); if (usuarioActual?.utilidad === "ambos") renderVistaCombinada();
+    }
+    function calcularConsumoAguaBase() { const esp = getEspacioAguaActual(); const prof = WATER_PROFILES[esp] || WATER_PROFILES.otro; const factorDias = (datosAgua.diasSemana || 7) / 7; let consumoUsuarios = 0; if (edadesDetalladas.length === datosAgua.personas && edadesDetalladas.length > 0) { for (const ed of edadesDetalladas) consumoUsuarios += litrosPorEdadHogar(ed) * 30 * factorDias; } else consumoUsuarios = datosAgua.personas * prof.litrosPersonaDia * 30 * factorDias; const consumoBanos = datosAgua.banos * prof.litrosBanoDia * 30 * factorDias; let consumoEquipos = 0; for (const eq of equiposLavado) consumoEquipos += eq.litros * eq.ciclos * 4.33; return { espacio: esp, profile: prof, consumoUsuarios, consumoBanos, consumoEquipos, consumoTotal: consumoUsuarios + consumoBanos + consumoEquipos }; }
+    function mostrarResumenAgua() { const cont = document.getElementById("resultadoResumen"); if (!datosAgua.personas) { cont.innerHTML = `<p class="muted-text">Aún no hay datos. Completa <strong>1. Parámetros de agua</strong>.</p>`; return; } const { profile } = calcularConsumoAguaBase(); const edadesHtml = edadesDetalladas.length ? `<h3 class="section-subtitle">Edades detalladas</h3><ul class="clean-list">${edadesDetalladas.map((ed, idx) => `<li><strong>Persona #${idx + 1}:</strong> ${ed} años</li>`).join("")}</ul>` : `<p class="muted-text">Sin desglose por edad (promedio de ${profile.label}).</p>`; const equiposHtml = equiposLavado.length ? `<h3 class="section-subtitle">Equipos de lavado</h3><ul class="clean-list">${equiposLavado.map((eq, idx) => `<li><strong>Equipo #${idx + 1}:</strong> ${escapeHtml(eq.tipo)} (${eq.kilosLitros} kg) · ${eq.ciclos} cargas/sem</li>`).join("")}</ul>` : `<p class="muted-text">Sin equipos.</p>`; cont.innerHTML = `<h2>Resumen de Agua · ${escapeHtml(profile.label)}</h2><p class="muted-text">Baños: <strong>${datosAgua.banos}</strong> · Personas: <strong>${datosAgua.personas}</strong> · Días/sem: <strong>${datosAgua.diasSemana}</strong> · Cobro: <strong>$${datosAgua.pago.toFixed(2)}</strong></p>${edadesHtml}${equiposHtml}`; }
+    function calcularSimulacionAgua() { if (!datosAgua.personas) { alert("Primero guarda los datos de agua."); return; } const periodo = Number(document.getElementById("periodoAhorro").value) || 1; const { profile, consumoTotal } = calcularConsumoAguaBase(); const ahorroAguaMes = consumoTotal * profile.ahorroFactor; const consumoConAhorro = consumoTotal - ahorroAguaMes; const cobroMensual = datosAgua.tipoPago === "anual" ? datosAgua.pago / 12 : datosAgua.pago; const ahorroDineroMes = consumoTotal > 0 ? cobroMensual * (ahorroAguaMes / consumoTotal) : 0; const ahorroTotalAgua = ahorroAguaMes * 12 * periodo; const ahorroTotalDinero = ahorroDineroMes * 12 * periodo; ultimaSimulacionAgua = { periodo, ahorroTotalAgua, ahorroTotalDinero }; document.getElementById("resultadoSimulacion").innerHTML = `<div class="metrics-grid" style="margin-top:16px;"><div class="metric-box"><div class="label">Consumo actual / mes</div><div class="value">${consumoTotal.toFixed(0)} L</div><div class="sub">Cobro: $${cobroMensual.toFixed(2)} / mes</div></div><div class="metric-box"><div class="label">Con ahorro (${Math.round(profile.ahorroFactor * 100)}%)</div><div class="value">${consumoConAhorro.toFixed(0)} L</div><div class="sub">Ahorro: ${ahorroAguaMes.toFixed(0)} L/mes</div></div><div class="metric-box"><div class="label">Agua salvada (${periodo} año${periodo > 1 ? "s" : ""})</div><div class="value">${ahorroTotalAgua.toLocaleString("es-MX", { maximumFractionDigits: 0 })} L</div></div><div class="metric-box"><div class="label">Ahorro estimado</div><div class="value">$${ahorroTotalDinero.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div></div></div><div class="info-strip"><strong>Aprovechamiento (${escapeHtml(profile.label)}):</strong> ${escapeHtml(profile.reusoDescripcion)}</div>`; if (usuarioActual?.utilidad === "ambos") renderVistaCombinada(); }
+    function mostrarEstadisticasAgua() { const cont = document.getElementById("resultadoEstadisticas"); if (!datosAgua.personas) { cont.innerHTML = `<p class="muted-text">Guarda los datos para ver el desglose.</p>`; return; } const { profile, consumoUsuarios, consumoBanos, consumoEquipos, consumoTotal } = calcularConsumoAguaBase(); const pctUsr = consumoTotal > 0 ? ((consumoUsuarios / consumoTotal) * 100).toFixed(1) : "0.0"; const pctBan = consumoTotal > 0 ? ((consumoBanos / consumoTotal) * 100).toFixed(1) : "0.0"; const pctEq = consumoTotal > 0 ? ((consumoEquipos / consumoTotal) * 100).toFixed(1) : "0.0"; cont.innerHTML = `<h2>Estadísticas Mensuales · ${escapeHtml(profile.label)}</h2><div class="metrics-grid"><div class="metric-box"><div class="label">Total / mes</div><div class="value">${consumoTotal.toFixed(0)} L</div></div><div class="metric-box"><div class="label">Uso por personas</div><div class="value">${consumoUsuarios.toFixed(0)} L</div><div class="sub">${pctUsr}%</div></div><div class="metric-box"><div class="label">Baños</div><div class="value">${consumoBanos.toFixed(0)} L</div><div class="sub">${pctBan}%</div></div><div class="metric-box"><div class="label">Equipos</div><div class="value">${consumoEquipos.toFixed(0)} L</div><div class="sub">${pctEq}%</div></div></div>`; }
+    function reiniciarAgua() { if (!confirm("¿Limpiar datos de agua?")) return; edadesDetalladas = []; equiposLavado = []; datosAgua = { banos: 0, personas: 0, diasSemana: 7, pago: 0, tipoPago: "mensual" }; ultimaSimulacionAgua = null; ["banos", "cantidadPersonas", "pago", "cantidadLavadoras"].forEach(id => { document.getElementById(id).value = ""; }); document.getElementById("diasUsoAguaSemana").value = "7"; document.getElementById("tipoPago").value = "mensual"; document.getElementById("camposPersonas").innerHTML = ""; document.getElementById("camposLavadoras").innerHTML = ""; document.getElementById("resultadoSimulacion").innerHTML = ""; mostrarResumenAgua(); mostrarEstadisticasAgua(); }
+    document.getElementById("btn-crear-personas").addEventListener("click", () => crearCamposPersonas());
+    document.getElementById("btn-crear-lavadoras").addEventListener("click", () => crearCamposLavadoras());
+    document.getElementById("btn-guardar-agua").addEventListener("click", guardarDatosAgua);
+    document.getElementById("btn-reiniciar-agua").addEventListener("click", reiniciarAgua);
+    document.getElementById("btn-calcular-agua").addEventListener("click", calcularSimulacionAgua);
+    function calcularResiduos({ tipo, alumnos, personal, asistenciaPct = 85, diasSemana = 7, diasExtraMes = 0, asistenciaExtraPct = 50, diasGrupo = ["Lun", "Mar", "Mié", "Jue", "Vie"], pctAlumnosDiasEspeciales = 40, inversionInicial = 0, dispositivos = [], usoPrincipal = "venta_acopio", metaSeparacionPct = 15 }) {
+      const profile = SPACE_PROFILES[tipo] || SPACE_PROFILES.otro; const cantAlumnos = Math.max(0, Number(alumnos) || 0); const cantPersonal = Math.max(0, Number(personal) || 0); const asist = Math.min(100, Math.max(0, Number(asistenciaPct) || 0)) / 100; const diasSem = Number(diasSemana) || 7; const extraMes = Math.max(0, Number(diasExtraMes) || 0); const asistExtra = Math.min(100, Math.max(0, Number(asistenciaExtraPct) || 0)) / 100; const pctGrupoEsp = Math.min(100, Math.max(0, Number(pctAlumnosDiasEspeciales) || 0)) / 100; const invBase = Math.max(0, Number(inversionInicial) || 0); const mejoraMeta = Math.min(30, Math.max(0, Number(metaSeparacionPct) || 0)) / 100;
+      const alumnosEfectivosDia = cantAlumnos * asist; const personalEfectivosDia = cantPersonal * Math.min(1, asist + 0.07);
+      const alumnoIndividualDia = profile.kgUsuarioDia; const personalIndividualDia = profile.kgPersonalDia;
+      const totalDia = alumnosEfectivosDia * alumnoIndividualDia + personalEfectivosDia * personalIndividualDia;
+      const kgPorDiaExtra = cantAlumnos * asistExtra * alumnoIndividualDia + cantPersonal * Math.max(0.25, asistExtra) * personalIndividualDia; const kgExtraMes = kgPorDiaExtra * extraMes; const kgExtraAno = kgExtraMes * 10;
+      const diasGrupoLista = Array.isArray(diasGrupo) && diasGrupo.length ? diasGrupo : ["Lun"]; const alumnosGrupoDia = cantAlumnos * pctGrupoEsp * asist; const kgGrupoPorDia = alumnosGrupoDia * alumnoIndividualDia;
+      const totalSemana = totalDia * diasSem; const totalMes = totalSemana * 4.33 + kgExtraMes; const totalAno = totalDia * profile.diasAno + kgExtraAno;
+      const dispSirven = dispositivos.filter(d => d.estado === "sirve"); const dispParcial = dispositivos.filter(d => d.estado === "parcial"); const dispNoSirven = dispositivos.filter(d => d.estado === "no_sirve"); const costoDispositivos = dispositivos.reduce((acc, d) => acc + (Number(d.costo) || 0), 0); const costoReparacionNoSirven = dispNoSirven.reduce((acc, d) => acc + (Number(d.costo) || 0) * 0.35, 0);
+      const factorOperativo = dispositivos.length === 0 ? 0.85 : Math.min(1.15, (dispSirven.length + dispParcial.length * 0.6) / dispositivos.length + 0.25 + mejoraMeta * 0.5);
+      const desglose = {}; let reciclableDia = 0; let ingresoEstimadoMes = 0;
+      for (const [key, mat] of Object.entries(profile.materials)) { const kgDia = totalDia * mat.share; const kgSemana = kgDia * diasSem; const kgMes = kgSemana * 4.33 + kgExtraMes * mat.share; const kgAno = kgDia * profile.diasAno + kgExtraAno * mat.share; if (mat.reciclable) { reciclableDia += kgDia; ingresoEstimadoMes += kgMes * mat.precioKg * factorOperativo; } desglose[key] = { nombre: mat.nombre, reciclable: mat.reciclable, sharePct: Math.round(mat.share * 100), kgDia, kgSemana, kgMes, kgAno }; }
+      const pet = desglose.pet || { kgSemana: 0, kgMes: 0, kgAno: 0 }; const pctReciclable = totalDia > 0 ? Math.min(100, Math.round((reciclableDia / totalDia) * 100 * (1 + mejoraMeta * 0.3))) : 0;
+      const inversionTotal = invBase + costoDispositivos; const retornoAnualEstimado = ingresoEstimadoMes * 12; const mesesRecuperacion = ingresoEstimadoMes > 0 ? (inversionTotal / ingresoEstimadoMes).toFixed(1) : "—";
+      return { tipo, profileLabel: profile.label, cantAlumnos, cantPersonal, alumnosEfectivosDia: Math.round(alumnosEfectivosDia), personalEfectivosDia: Math.round(personalEfectivosDia), asistenciaPct: Math.round(asist * 100), diasSem, extraMes, asistenciaExtraPct: Math.round(asistExtra * 100), diasGrupoLista, pctAlumnosDiasEspeciales: Math.round(pctGrupoEsp * 100), alumnosGrupoDia: Math.round(alumnosGrupoDia), kgGrupoPorDia, kgExtraMes, alumnoIndividualDia, alumnoIndividualSemana: alumnoIndividualDia * diasSem, alumnoIndividualMes: alumnoIndividualDia * diasSem * 4.33, alumnoIndividualAno: alumnoIndividualDia * profile.diasAno, personalIndividualDia, personalIndividualSemana: personalIndividualDia * diasSem, personalIndividualMes: personalIndividualDia * diasSem * 4.33, personalIndividualAno: personalIndividualDia * profile.diasAno, totalDia, totalSemana, totalMes, totalAno, petSemana: pet.kgSemana, petMes: pet.kgMes, petAno: pet.kgAno, pctReciclable, mejoraMetaPct: Math.round(mejoraMeta * 100), dispositivos, dispSirvenCount: dispSirven.length, dispParcialCount: dispParcial.length, dispNoSirvenCount: dispNoSirven.length, costoReparacionNoSirven, inversionTotal, ingresoEstimadoMes, retornoAnualEstimado, mesesRecuperacion, usoPrincipal, desglose };
+    }
+    function generarUsosRecomendados(res) {
+      const petSem = res.petSemana.toFixed(1); const papelSem = res.desglose.papel ? res.desglose.papel.kgSemana.toFixed(1) : "0.0"; const cartonSem = res.desglose.carton ? res.desglose.carton.kgSemana.toFixed(1) : "0.0"; const organicoSem = res.desglose.organico ? res.desglose.organico.kgSemana.toFixed(1) : "0.0";
+      const usos = [`<strong>PET (${petSem} kg/sem):</strong> separar botellas limpias y compactadas para acopio en ${res.profileLabel}.`, `<strong>Papel y cartón (${papelSem} kg y ${cartonSem} kg/sem):</strong> clasificar y entregar a acopio o reutilizar.`, `<strong>Orgánico (${organicoSem} kg/sem):</strong> destinar a composta según infraestructura.`, `<strong>Equipos (${res.dispSirvenCount} sirven · ${res.dispNoSirvenCount} no sirven):</strong> operar con los funcionales y presupuestar ~${fmtMoney(res.costoReparacionNoSirven)} para reparar.`];
+      if (res.usoPrincipal === "reutilizacion_interna") usos.push("<strong>Enfoque interno:</strong> aprovechar en el mismo espacio antes de enviar excedentes.");
+      if (res.usoPrincipal === "donacion_comunidad") usos.push("<strong>Enfoque comunitario:</strong> canalizar PET a iniciativas locales de Ecoo Hogar.");
+      return usos;
+    }
+    function renderDispositivosEditor() { const cont = document.getElementById("lista-dispositivos"); const etiquetaEstado = { sirve: { txt: "Sirve", cls: "st-sirve" }, parcial: { txt: "Mantenimiento", cls: "st-parcial" }, no_sirve: { txt: "No sirve", cls: "st-nosirve" } }; cont.innerHTML = dispositivosActuales.map(d => { const st = etiquetaEstado[d.estado] || etiquetaEstado.sirve; return `<div class="device-item"><div class="device-info"><strong>${escapeHtml(d.nombre)}</strong><span class="device-tag ${st.cls}">${st.txt}</span><small class="hint-text" style="margin:0;">${fmtMoney(d.costo)}</small></div><div class="device-actions"><select class="disp-estado-select" data-id="${escapeHtml(d.id)}"><option value="sirve" ${d.estado === "sirve" ? "selected" : ""}>Sirve</option><option value="parcial" ${d.estado === "parcial" ? "selected" : ""}>Mantenimiento</option><option value="no_sirve" ${d.estado === "no_sirve" ? "selected" : ""}>No sirve</option></select><button type="button" class="btn btn-danger btn-del-disp" data-id="${escapeHtml(d.id)}">Quitar</button></div></div>`; }).join(""); }
+    function getDiasGrupoSeleccionados() { return [...document.querySelectorAll("#dias-asistencia-grupo input[type='checkbox']:checked")].map(cb => cb.value); }
+    function leerFormularioEscuela() { return { tipo: document.getElementById("tipo-institucion").value, alumnos: document.getElementById("num-alumnos").value, personal: document.getElementById("num-personal").value, asistenciaPct: document.getElementById("asistencia-pct").value, diasSemana: document.getElementById("dias-semana").value, diasExtraMes: document.getElementById("dias-extra-mes").value, asistenciaExtraPct: document.getElementById("asistencia-extra-pct").value, diasGrupo: getDiasGrupoSeleccionados(), pctAlumnosDiasEspeciales: document.getElementById("pct-alumnos-dias-especiales").value, inversionInicial: document.getElementById("inversion-inicial").value, dispositivos: dispositivosActuales, usoPrincipal: document.getElementById("uso-principal").value, metaSeparacionPct: document.getElementById("meta-separacion").value }; }
+    document.getElementById("btn-ejemplo-sucursal").addEventListener("click", () => { const tipo = document.getElementById("tipo-institucion").value; document.getElementById("nombre-escuela").value = `${SPACE_PROFILES[tipo]?.label || "Espacio"} — Registro Ejemplo`; document.getElementById("num-alumnos").value = tipo === "hogar" ? "4" : "800"; document.getElementById("num-personal").value = tipo === "hogar" ? "0" : "45"; document.getElementById("asistencia-pct").value = "85"; document.getElementById("dias-semana").value = "7"; document.getElementById("dias-extra-mes").value = "3"; document.getElementById("asistencia-extra-pct").value = "60"; document.getElementById("pct-alumnos-dias-especiales").value = "40"; document.getElementById("inversion-inicial").value = "6000"; actualizarSimuladorResiduos(); });
+    function actualizarSimuladorResiduos() {
+      const res = calcularResiduos(leerFormularioEscuela());
+      document.getElementById("texto-meta-separacion").textContent = `Mejora proyectada: +${res.mejoraMetaPct}% en recuperación efectiva de PET y reciclables.`;
+      document.getElementById("resumen-poblacion").textContent = `${res.profileLabel} · Presencia ~${res.alumnosEfectivosDia}/${res.cantAlumnos} (${res.asistenciaPct}%) y ~${res.personalEfectivosDia}/${res.cantPersonal} personal · Días grupo (${res.diasGrupoLista.join(", ")}): ~${res.alumnosGrupoDia} (${fmtKg(res.kgGrupoPorDia)}/día)`;
+      document.getElementById("detalle-por-persona").innerHTML = `<strong>Referencia por persona (${escapeHtml(res.profileLabel)}):</strong><div class="per-person-grid"><div class="per-person-card"><div><strong>Usuario (${res.alumnosEfectivosDia} / ${res.cantAlumnos}):</strong></div><div>${fmtKgDet(res.alumnoIndividualDia)}/día · ${fmtKgDet(res.alumnoIndividualSemana)}/sem</div><div>${fmtKgDet(res.alumnoIndividualMes)}/mes · ${fmtKgDet(res.alumnoIndividualAno)}/año</div></div><div class="per-person-card"><div><strong>Personal (${res.personalEfectivosDia} / ${res.cantPersonal}):</strong></div><div>${fmtKgDet(res.personalIndividualDia)}/día · ${fmtKgDet(res.personalIndividualSemana)}/sem</div><div>${fmtKgDet(res.personalIndividualMes)}/mes · ${fmtKgDet(res.personalIndividualAno)}/año</div></div></div>`;
+      document.getElementById("prom-semana").textContent = fmtKg(res.totalSemana); document.getElementById("prom-dia").textContent = `${res.totalDia.toFixed(2)} kg / día (${res.diasSem}d/sem)`; document.getElementById("pet-semana").textContent = fmtKg(res.petSemana); document.getElementById("pet-mes-ano").textContent = `${fmtKg(res.petMes)}/mes · ${fmtKg(res.petAno)}/año`; document.getElementById("prom-mes").textContent = fmtKg(res.totalMes); document.getElementById("sub-mes-extra").textContent = `+${fmtKg(res.kgExtraMes)} en ${res.extraMes} días extra (${res.asistenciaExtraPct}% pres.)`; document.getElementById("prom-ano").textContent = fmtKg(res.totalAno); document.getElementById("reciclable-pct").textContent = `${res.pctReciclable}% recuperable`;
+      document.getElementById("resumen-inversiones-dispositivos").innerHTML = `<div><strong>Inversión total:</strong> ${fmtMoney(res.inversionTotal)} · <strong>Valor recuperable/mes:</strong> ~${fmtMoney(res.ingresoEstimadoMes)} · <strong>Retorno anual:</strong> ~${fmtMoney(res.retornoAnualEstimado)} (${res.mesesRecuperacion} meses)</div><div style="margin-top:4px;"><strong>Equipos:</strong> ${res.dispSirvenCount} sirven, ${res.dispParcialCount} en mantenimiento, ${res.dispNoSirvenCount} no sirven (reparación: ${fmtMoney(res.costoReparacionNoSirven)})</div>`;
+      document.getElementById("usos-conseguidos").innerHTML = generarUsosRecomendados(res).map(u => `<li>${u}</li>`).join("");
+      document.getElementById("desglose-materiales").innerHTML = Object.values(res.desglose).map(m => `<li class="breakdown-item"><div class="breakdown-header"><span>${escapeHtml(m.nombre)} <small class="hint-text" style="display:inline;">(${m.reciclable ? "Reciclable" : "No reciclable"})</small></span><span>${fmtKg(m.kgSemana)}/sem · ${fmtKg(m.kgMes)}/mes · ${fmtKg(m.kgAno)}/año</span></div><div class="bar-bg"><div class="bar-fill" style="width:${m.sharePct}%;"></div></div></li>`).join("");
+    }
+    document.getElementById("btn-agregar-disp").addEventListener("click", () => { const nombreInput = document.getElementById("nuevo-disp-nombre"); const estadoSelect = document.getElementById("nuevo-disp-estado"); const costoInput = document.getElementById("nuevo-disp-costo"); const nombre = nombreInput.value.trim(); if (!nombre) return; dispositivosActuales.push({ id: `d-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, nombre, estado: estadoSelect.value, costo: Math.max(0, Number(costoInput.value) || 0) }); nombreInput.value = ""; costoInput.value = ""; renderDispositivosEditor(); actualizarSimuladorResiduos(); });
+    document.getElementById("lista-dispositivos").addEventListener("change", e => { if (e.target.classList.contains("disp-estado-select")) { const item = dispositivosActuales.find(d => d.id === e.target.dataset.id); if (item) { item.estado = e.target.value; actualizarSimuladorResiduos(); } } });
+    document.getElementById("lista-dispositivos").addEventListener("click", e => { const btn = e.target.closest(".btn-del-disp"); if (!btn) return; dispositivosActuales = dispositivosActuales.filter(d => d.id !== btn.dataset.id); renderDispositivosEditor(); actualizarSimuladorResiduos(); });
+    ["tipo-institucion","num-alumnos","num-personal","asistencia-pct","dias-semana","dias-extra-mes","asistencia-extra-pct","pct-alumnos-dias-especiales","inversion-inicial","uso-principal","meta-separacion"].forEach(id => { const el = document.getElementById(id); el.addEventListener("input", actualizarSimuladorResiduos); el.addEventListener("change", actualizarSimuladorResiduos); });
+    document.getElementById("dias-asistencia-grupo").addEventListener("change", actualizarSimuladorResiduos);
+    document.getElementById("tipo-institucion").addEventListener("change", e => { actualizarAyudaEspacio(e.target.value); sincronizarTextosPorEspacio(e.target.value); });
+    function obtenerRegistros() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY_REGISTROS)); return Array.isArray(d) ? d : []; } catch { return []; } }
+    function guardarRegistros(l) { try { localStorage.setItem(STORAGE_KEY_REGISTROS, JSON.stringify(l)); } catch { alert("No se pudo guardar."); } }
+
+    async function sqlJoinRegistrosYAgua(tipoJoin = "LEFT") {
+      const regsLocales = obtenerRegistros();
+      const mapLocales = (regs) => regs.map(r => {
+        const c = calcularResiduos({
+          tipo: r.tipo || "hogar",
+          alumnos: r.alumnos ?? r.agua?.personas ?? 4,
+          personal: r.personal ?? 0,
+          asistenciaPct: r.asistenciaPct ?? 85,
+          diasSemana: r.diasSemana ?? 7,
+          diasExtraMes: r.diasExtraMes ?? 0,
+          asistenciaExtraPct: r.asistenciaExtraPct ?? 50,
+          diasGrupo: r.diasGrupo,
+          pctAlumnosDiasEspeciales: r.pctAlumnosDiasEspeciales ?? 40,
+          inversionInicial: r.inversionInicial ?? r.inversionTotal ?? 0,
+          dispositivos: r.dispositivos || [],
+          usoPrincipal: r.usoPrincipal || "venta_acopio",
+          metaSeparacionPct: r.metaSeparacionPct ?? 15
+        });
+
+        const totalSemVal = Number(r.totalSemanalKg ?? r.calculos?.totalSemana ?? c.totalSemana ?? 0);
+        const petSemVal = Number(r.petSemanalKg ?? r.calculos?.petSemana ?? c.petSemana ?? 0);
+        const totalMesVal = Number(r.totalMensualKg ?? r.calculos?.totalMes ?? c.totalMes ?? 0);
+        const totalAnoVal = Number(r.totalAnualKg ?? r.calculos?.totalAno ?? c.totalAno ?? 0);
+        const invTotVal = Number(r.inversionTotal ?? r.calculos?.inversionTotal ?? c.inversionTotal ?? 0);
+        const ingEstVal = Number(r.ingresoEstimadoMes ?? r.calculos?.ingresoEstimadoMes ?? c.ingresoEstimadoMes ?? 0);
+
+        let aguaConsumo = Number(r.aguaConsumoMensualLts ?? r.agua?.consumoMensualLts ?? 0);
+        let aguaAhorro = Number(r.aguaAhorroMensualLts ?? r.agua?.ahorroMensualLts ?? 0);
+        if (!aguaConsumo && r.agua && Number(r.agua.personas || 0) > 0) {
+          const prof = WATER_PROFILES[r.tipo] || WATER_PROFILES.hogar;
+          const factorDias = (Number(r.agua.diasSemana || 7)) / 7;
+          aguaConsumo = (Number(r.agua.personas || 0) * prof.litrosPersonaDia + Number(r.agua.banos || 1) * prof.litrosBanoDia) * 30 * factorDias;
+          aguaAhorro = aguaConsumo * prof.ahorroFactor;
+        }
+
+        return {
+          ...r,
+          id: String(r.id),
+          fechaRegistro: r.fechaRegistro || r.fecha || r.agua?.fechaRegistro || "",
+          source: "local",
+          asistenciaPct: c.asistenciaPct,
+          diasExtraMes: c.extraMes,
+          alumnos: Number(r.alumnos ?? c.cantAlumnos ?? 0),
+          totalSemanalKg: totalSemVal,
+          petSemanalKg: petSemVal,
+          totalMensualKg: totalMesVal,
+          totalAnualKg: totalAnoVal,
+          inversionTotal: invTotVal,
+          ingresoEstimadoMes: ingEstVal,
+          aguaConsumoMensualLts: aguaConsumo,
+          aguaAhorroMensualLts: aguaAhorro
+        };
+      });
+
+      const localesMapped = mapLocales(regsLocales);
+
+      try {
+        const controller = new AbortController();
+        const timerId = setTimeout(() => controller.abort(), 1500);
+        const resp = await fetch(`${API_BASE_URL}/admin/join?tipoJoin=${encodeURIComponent(tipoJoin)}`, {
+          signal: controller.signal
+        });
+        clearTimeout(timerId);
+        if (resp && resp.ok) {
+          const rows = await resp.json();
+          const dbRows = Array.isArray(rows) ? rows.map(r => {
+            const localMatch = localesMapped.find(l => String(l.nombre).toLowerCase() === String(r.nombre || "").toLowerCase());
+            const semKg = Number(r.totalSemanalKg || 0) || (localMatch ? Number(localMatch.totalSemanalKg || 0) : 0);
+            const petKg = Number(r.petSemanalKg || 0) || (localMatch ? Number(localMatch.petSemanalKg || 0) : 0);
+            const mesKg = Number(r.totalMensualKg || 0) || (localMatch ? Number(localMatch.totalMensualKg || 0) : 0);
+            const anoKg = Number(r.totalAnualKg || 0) || (localMatch ? Number(localMatch.totalAnualKg || 0) : 0);
+            const invKg = Number(r.inversionTotal || 0) || (localMatch ? Number(localMatch.inversionTotal || 0) : 0);
+            const ingKg = Number(r.ingresoEstimadoMes || 0) || (localMatch ? Number(localMatch.ingresoEstimadoMes || 0) : 0);
+            const agCons = Number(r.aguaConsumoMensualLts || 0) || (localMatch ? Number(localMatch.aguaConsumoMensualLts || 0) : 0);
+            const agAhor = Number(r.aguaAhorroMensualLts || 0) || (localMatch ? Number(localMatch.aguaAhorroMensualLts || 0) : 0);
+            return {
+              ...r,
+              id: String(r.id),
+              fechaRegistro: r.fechaRegistro || (localMatch ? localMatch.fechaRegistro : ""),
+              source: "db",
+              totalSemanalKg: semKg,
+              petSemanalKg: petKg,
+              totalMensualKg: mesKg,
+              totalAnualKg: anoKg,
+              inversionTotal: invKg,
+              ingresoEstimadoMes: ingKg,
+              aguaConsumoMensualLts: agCons,
+              aguaAhorroMensualLts: agAhor
+            };
+          }) : [];
+
+          if (!dbRows.length && localesMapped.length) {
+            ultimosRegistrosJoined = localesMapped;
+            return ultimosRegistrosJoined;
+          }
+          const nombresDb = new Set(dbRows.map(x => String(x.nombre || "").toLowerCase()));
+          const extrasLocales = localesMapped.filter(x => !nombresDb.has(String(x.nombre || "").toLowerCase()));
+          ultimosRegistrosJoined = [...dbRows, ...extrasLocales];
+          return ultimosRegistrosJoined;
+        }
+      } catch (_) {}
+
+      ultimosRegistrosJoined = localesMapped;
+      return ultimosRegistrosJoined;
+    }
+
+    function renderVistaCombinada() {
+      const cont = document.getElementById("contenido-combinado"); if (!cont) return; const tieneAgua = datosAgua.personas > 0; const res = calcularResiduos(leerFormularioEscuela());
+      let htmlAgua = "<p class='muted-text'>Aún no guardas agua. Ve a Agua y guarda tus datos.</p>";
+      if (tieneAgua) { const a = calcularConsumoAguaBase(); htmlAgua = `<div class="metrics-grid"><div class="metric-box"><div class="label">Agua / mes</div><div class="value">${a.consumoTotal.toFixed(0)} L</div></div><div class="metric-box"><div class="label">Ahorro posible / mes</div><div class="value">${(a.consumoTotal * a.profile.ahorroFactor).toFixed(0)} L</div></div></div>`; }
+      cont.innerHTML = `<h3 class="section-subtitle">💧 Agua</h3>${htmlAgua}<h3 class="section-subtitle">♻️ Residuos y PET</h3><div class="metrics-grid"><div class="metric-box"><div class="label">Total Semanal</div><div class="value">${fmtKg(res.totalSemana)}</div></div><div class="metric-box"><div class="label">PET Semanal</div><div class="value">${fmtKg(res.petSemana)}</div></div><div class="metric-box"><div class="label">Total Mensual</div><div class="value">${fmtKg(res.totalMes)}</div></div><div class="metric-box"><div class="label">Retorno / mes</div><div class="value">${fmtMoney(res.ingresoEstimadoMes)}</div></div></div><div class="info-strip"><strong>Ecoo Hogar:</strong> Lo que ahorras en agua + lo que recuperas en PET = tu impacto total.</div>`;
+    }
+
+    async function renderAdminPanel() {
+      const tipoJoin = document.getElementById("filtro-tipo-join")?.value || "LEFT";
+      const regsJoined = await sqlJoinRegistrosYAgua(tipoJoin);
+      const tbody = document.getElementById("tabla-escuelas-body"); if (!tbody) return;
+      const filtroTipo = document.getElementById("filtro-tipo-admin")?.value || "TODOS";
+      const filtroId = document.getElementById("filtro-escuela")?.value || "TODAS";
+      const selTipo = document.getElementById("filtro-escuela");
+      if (selTipo) {
+        const actual = selTipo.value;
+        selTipo.innerHTML = `<option value="TODAS">Todos los registros</option>` + regsJoined.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.nombre)}</option>`).join("");
+        if ([...selTipo.options].some(o => o.value === actual)) selTipo.value = actual;
+      }
+      let lista = regsJoined.filter(r => filtroTipo === "TODOS" || r.tipo === filtroTipo);
+      if (filtroId !== "TODAS") lista = lista.filter(r => String(r.id) === String(filtroId));
+      let tSem = 0, tMes = 0, tAno = 0, tPet = 0, tInv = 0, tIng = 0, tAgua = 0;
+      tbody.innerHTML = "";
+      if (!lista.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:20px;">No hay registros para este filtro / tipo de JOIN.</td></tr>`;
+      }
+      lista.forEach(r => {
+        const profLabel = SPACE_PROFILES[r.tipo]?.label || r.tipo;
+        const semKg = Number(r.totalSemanalKg || 0);
+        const mesKg = Number(r.totalMensualKg || 0);
+        const anoKg = Number(r.totalAnualKg || 0);
+        const petKg = Number(r.petSemanalKg || 0);
+        const inv = Number(r.inversionTotal || 0);
+        const ing = Number(r.ingresoEstimadoMes || 0);
+        const aguaLts = Number(r.aguaConsumoMensualLts || 0);
+        tSem += semKg; tMes += mesKg; tAno += anoKg; tPet += petKg; tInv += inv; tIng += ing; tAgua += aguaLts;
+
+        const tr = document.createElement("tr");
+        const fechaMostrar = r.fechaRegistro ? new Date(r.fechaRegistro).toLocaleString("es-MX") : "Sin fecha";
+        tr.innerHTML = `<td><strong>${escapeHtml(r.nombre)}</strong><br><small class="muted-text">📅 ${escapeHtml(fechaMostrar)}</small></td><td>${escapeHtml(profLabel)}</td><td><span class="device-tag ${aguaLts > 0 && semKg > 0 ? 'st-sirve' : 'st-parcial'}">${escapeHtml(r.estadoJoin || tipoJoin)}</span></td><td>${Number(r.asistenciaPct || 0)}% · ${Number(r.diasExtraMes || 0)}d extra</td><td>${Number(r.alumnos || 0)}</td><td>${fmtKg(semKg)}</td><td>${aguaLts.toFixed(0)} L</td><td>${fmtMoney(inv)}<br><small>~${fmtMoney(ing)}/mes</small></td><td>${Number(r.dispSirvenCount || 0)} sirven</td><td><button class="btn btn-danger btn-delete-row" data-id="${escapeHtml(r.id)}" data-source="${escapeHtml(r.source || 'mysql')}">Eliminar</button></td>`;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("admin-totales").innerHTML = `<div class="metric-box"><div class="label">Registros (${tipoJoin} JOIN)</div><div class="value">${lista.length}</div></div><div class="metric-box"><div class="label">Total Semanal (Residuos)</div><div class="value">${fmtKg(tSem)}</div></div><div class="metric-box"><div class="label">PET Semanal</div><div class="value">${fmtKg(tPet)}</div></div><div class="metric-box"><div class="label">Agua Mensual Total</div><div class="value">${tAgua.toLocaleString("es-MX", { maximumFractionDigits: 0 })} L</div></div>`;
+      document.getElementById("admin-detalle-persona").innerHTML = `<strong>Ecoo Hogar · Consolidado (${tipoJoin} JOIN Activo):</strong> Inversión total ${fmtMoney(tInv)} · Recuperación ~${fmtMoney(tIng)}/mes`;
+      document.getElementById("admin-detalle-extra").innerHTML = `Total mensual residuos: ${fmtKg(tMes)} · Total anual: ${fmtKg(tAno)}`;
+    }
+
+    document.getElementById("form-escuela").addEventListener("submit", async e => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre-escuela").value.trim();
+      if (!nombre) return;
+      const datos = leerFormularioEscuela();
+      const calc = calcularResiduos(datos);
+      const dispCopia = dispositivosActuales.map(d => ({ ...d }));
+
+      try {
+        const resp = await fetch(`${API_BASE_URL}/residuos`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            idUsuario: usuarioActual?.idUsuario || null,
+            nombre,
+            ...datos,
+            dispositivos: dispCopia,
+            calculos: {
+              totalSemana: calc.totalSemana,
+              petSemana: calc.petSemana,
+              totalMes: calc.totalMes,
+              totalAno: calc.totalAno,
+              ingresoEstimadoMes: calc.ingresoEstimadoMes
+            }
+          })
+        });
+        if (!resp.ok) throw new Error("Error HTTP al guardar en BD");
+      } catch (err) {
+        console.warn("Guardando en localStorage como respaldo:", err);
+        const regs = obtenerRegistros();
+        regs.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2,7)}`, nombre, ...datos, dispositivos: dispCopia, fecha: new Date().toISOString() });
+        guardarRegistros(regs);
+      }
+
+      const b = document.getElementById("registro-exito");
+      b.style.display = "block";
+      setTimeout(() => b.style.display = "none", 3500);
+      if (isAdminAuthenticated) renderAdminPanel();
+    });
+
+    document.getElementById("form-admin-login").addEventListener("submit", e => { e.preventDefault(); const u = document.getElementById("admin-user").value.trim(); const p = document.getElementById("admin-pass").value; if (u === SINGLE_ADMIN.username && p === SINGLE_ADMIN.password) { isAdminAuthenticated = true; document.getElementById("admin-error").style.display = "none"; document.getElementById("admin-login-panel").style.display = "none"; document.getElementById("admin-dashboard").style.display = "block"; document.getElementById("admin-nombre-display").textContent = SINGLE_ADMIN.displayName; renderAdminPanel(); } else document.getElementById("admin-error").style.display = "block"; });
+    document.getElementById("btn-logout-admin").addEventListener("click", () => { isAdminAuthenticated = false; document.getElementById("admin-dashboard").style.display = "none"; document.getElementById("admin-login-panel").style.display = "block"; });
+    document.getElementById("filtro-tipo-join")?.addEventListener("change", renderAdminPanel);
+    document.getElementById("filtro-tipo-admin")?.addEventListener("change", renderAdminPanel);
+    document.getElementById("filtro-escuela")?.addEventListener("change", renderAdminPanel);
+
+    document.getElementById("tabla-escuelas-body").addEventListener("click", async e => {
+      const b = e.target.closest(".btn-delete-row");
+      if (!b) return;
+      if (!confirm("¿Eliminar este registro?")) return;
+      if (b.dataset.source === "db") {
+        try {
+          await fetch(`${API_BASE_URL}/espacios/${encodeURIComponent(b.dataset.id)}`, { method: "DELETE" });
+        } catch (err) {
+          console.error("Error eliminando en BD:", err);
+        }
+      } else {
+        guardarRegistros(obtenerRegistros().filter(r => String(r.id) !== String(b.dataset.id)));
+      }
+      renderAdminPanel();
+    });
+
+    document.getElementById("btn-export-csv").addEventListener("click", async () => {
+      const tipoJoin = document.getElementById("filtro-tipo-join")?.value || "LEFT";
+      const regsJoined = await sqlJoinRegistrosYAgua(tipoJoin);
+      if (!regsJoined.length) return alert("No hay registros");
+      const filas = [["Espacio","Tipo","Estado_JOIN","Semanal_kg","PET_Sem_kg","Agua_Mes_Lts","Inversion","Ingreso_Mes"]];
+      regsJoined.forEach(r => {
+        const profLabel = SPACE_PROFILES[r.tipo]?.label || r.tipo;
+        filas.push([
+          `"${String(r.nombre).replace(/"/g,'""')}"`,
+          `"${profLabel}"`,
+          `"${r.estadoJoin || tipoJoin}"`,
+          Number(r.totalSemanalKg || 0).toFixed(1),
+          Number(r.petSemanalKg || 0).toFixed(1),
+          Number(r.aguaConsumoMensualLts || 0).toFixed(0),
+          Number(r.inversionTotal || 0).toFixed(0),
+          Number(r.ingresoEstimadoMes || 0).toFixed(0)
+        ]);
+      });
+      const blob = new Blob(["﻿" + filas.map(x => x.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `registros_ecoo_hogar_${tipoJoin.toLowerCase()}_join.csv`; a.click();
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", async () => {
+      const tipoJoin = document.getElementById("filtro-tipo-join")?.value || "LEFT";
+      const regsJoined = await sqlJoinRegistrosYAgua(tipoJoin);
+      const blob = new Blob([JSON.stringify(regsJoined, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `registros_ecoo_hogar_${tipoJoin.toLowerCase()}_join.json`; a.click();
+    });
+    
+    document.querySelectorAll(".ayudante-chip").forEach(chip => {
+      chip.addEventListener("click", () => aplicarEnfoqueMascotaV12(chip.dataset.ayudante));
+    });
+    ["m12-banos", "m12-personas", "m12-dias-agua", "m12-pago", "m12-lavadoras", "m12-alumnos", "m12-personal", "m12-asistencia", "m12-inversion", "m12-meta"].forEach(id => {
+      document.getElementById(id)?.addEventListener("input", actualizarPreviewModalV12);
+      document.getElementById(id)?.addEventListener("change", actualizarPreviewModalV12);
+    });
+    document.getElementById("btn-cerrar-modal-v12")?.addEventListener("click", cerrarModalPostLoginV12);
+document.getElementById("modal-post-login-v12")?.addEventListener("click", e => {
+      if (e.target.id === "modal-post-login-v12") cerrarModalPostLoginV12();
+    });
+    document.getElementById("form-modal-v12")?.addEventListener("submit", async e => {
+      e.preventDefault();
+      e.stopPropagation();
+      try {
+        const fechaRegistroIso = new Date().toISOString();
+        const fechaRegistroLegible = new Date(fechaRegistroIso).toLocaleString("es-MX");
+        const util = usuarioActual?.utilidad || document.getElementById("user-utilidad")?.value || "ambos";
+        const esp = usuarioActual?.espacio || document.getElementById("user-espacio")?.value || "hogar";
+        const edadNum = Number(usuarioActual?.edad ?? document.getElementById("user-edad")?.value ?? 15);
+
+        if (document.getElementById("tipo-institucion")) {
+          document.getElementById("tipo-institucion").value = esp;
+        }
+
+        // Capturar siempre datos de agua (o usar valores base si no se mostraron) para guardar AMBAS informaciones
+        const banos = Math.max(1, Number(document.getElementById("m12-banos")?.value || datosAgua?.banos || 2));
+        const personas = Math.max(1, Number(document.getElementById("m12-personas")?.value || datosAgua?.personas || 4));
+        const diasSemana = Math.max(1, Number(document.getElementById("m12-dias-agua")?.value || datosAgua?.diasSemana || 7));
+        const pago = Math.max(0, Number(document.getElementById("m12-pago")?.value || datosAgua?.pago || 500));
+        const cantLav = Math.max(0, Number(document.getElementById("m12-lavadoras")?.value || 0));
+
+        if (document.getElementById("banos")) document.getElementById("banos").value = banos;
+        if (document.getElementById("cantidadPersonas")) document.getElementById("cantidadPersonas").value = personas;
+        if (document.getElementById("diasUsoAguaSemana")) document.getElementById("diasUsoAguaSemana").value = String(diasSemana);
+        if (document.getElementById("pago")) document.getElementById("pago").value = pago;
+        if (document.getElementById("cantidadLavadoras")) document.getElementById("cantidadLavadoras").value = cantLav;
+        if (cantLav > 0 && typeof crearCamposLavadoras === "function") {
+          try { crearCamposLavadoras([{ tipo: "ecologica", kilosLitros: 12, ciclos: 4 }]); } catch (_) {}
+        }
+        datosAgua = { banos, personas, diasSemana, pago, tipoPago: "mensual", fechaRegistro: fechaRegistroIso };
+
+        // Capturar siempre datos de PET / residuos
+        let alumnosVal = Number(document.getElementById("m12-alumnos")?.value ?? personas ?? 4);
+        let personalVal = Number(document.getElementById("m12-personal")?.value ?? 0);
+        let asistenciaVal = Number(document.getElementById("m12-asistencia")?.value ?? 85);
+        let inversionVal = Number(document.getElementById("m12-inversion")?.value ?? 5000);
+        let metaVal = Number(document.getElementById("m12-meta")?.value ?? 15);
+
+        alumnosVal = Math.max(0, alumnosVal);
+        personalVal = Math.max(0, personalVal);
+        asistenciaVal = Math.min(100, Math.max(1, asistenciaVal));
+        inversionVal = Math.max(0, inversionVal);
+        metaVal = Math.min(30, Math.max(0, metaVal));
+
+        if (document.getElementById("num-alumnos")) document.getElementById("num-alumnos").value = alumnosVal;
+        if (document.getElementById("num-personal")) document.getElementById("num-personal").value = personalVal;
+        if (document.getElementById("asistencia-pct")) document.getElementById("asistencia-pct").value = asistenciaVal;
+        if (document.getElementById("inversion-inicial")) document.getElementById("inversion-inicial").value = inversionVal;
+        if (document.getElementById("meta-separacion")) document.getElementById("meta-separacion").value = metaVal;
+
+        const datosRes = {
+          tipo: esp,
+          alumnos: alumnosVal,
+          personal: personalVal,
+          asistenciaPct: asistenciaVal,
+          diasSemana: Number(document.getElementById("dias-semana")?.value || 7),
+          diasExtraMes: Number(document.getElementById("dias-extra-mes")?.value || 0),
+          asistenciaExtraPct: Number(document.getElementById("asistencia-extra-pct")?.value || 50),
+          diasGrupo: typeof getDiasGrupoSeleccionados === "function" ? getDiasGrupoSeleccionados() : ["Lun", "Mar", "Mié", "Jue", "Vie"],
+          pctAlumnosDiasEspeciales: Number(document.getElementById("pct-alumnos-dias-especiales")?.value || 40),
+          inversionInicial: inversionVal,
+          dispositivos: Array.isArray(dispositivosActuales) ? dispositivosActuales.map(d => ({ ...d })) : [],
+          usoPrincipal: document.getElementById("uso-principal")?.value || "venta_acopio",
+          metaSeparacionPct: metaVal
+        };
+
+        const calcRes = typeof calcularResiduos === "function"
+          ? calcularResiduos(datosRes)
+          : { totalSemana: 0, petSemana: 0, totalMes: 0, totalAno: 0, inversionTotal: inversionVal, ingresoEstimadoMes: 0 };
+
+        const calcAgua = typeof calcularConsumoAguaBase === "function"
+          ? calcularConsumoAguaBase()
+          : { consumoTotal: 0, profile: { ahorroFactor: 0.2 } };
+
+        const aguaConsumoVal = Number(calcAgua.consumoTotal || 0);
+        const aguaAhorroVal = aguaConsumoVal * Number(calcAgua.profile?.ahorroFactor || 0.2);
+        const nombreRegistro = usuarioActual?.nombre || document.getElementById("user-nombre")?.value.trim() || SPACE_PROFILES[esp]?.label || "Registro Rápido";
+
+        const calculosObj = {
+          totalSemana: Number(calcRes.totalSemana || 0),
+          petSemana: Number(calcRes.petSemana || 0),
+          totalMes: Number(calcRes.totalMes || 0),
+          totalAno: Number(calcRes.totalAno || 0),
+          inversionTotal: Number(calcRes.inversionTotal ?? inversionVal ?? 0),
+          ingresoEstimadoMes: Number(calcRes.ingresoEstimadoMes || 0)
+        };
+
+        const registroCompleto = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          nombre: nombreRegistro,
+          tipo: esp,
+          utilidad: "ambos",
+          edad: edadNum,
+          fechaRegistro: fechaRegistroIso,
+          fechaRegistroLegible,
+          fecha: fechaRegistroIso,
+          ...datosRes,
+          totalSemanalKg: calculosObj.totalSemana,
+          petSemanalKg: calculosObj.petSemana,
+          totalMensualKg: calculosObj.totalMes,
+          totalAnualKg: calculosObj.totalAno,
+          inversionTotal: calculosObj.inversionTotal,
+          ingresoEstimadoMes: calculosObj.ingresoEstimadoMes,
+          aguaConsumoMensualLts: aguaConsumoVal,
+          aguaAhorroMensualLts: aguaAhorroVal,
+          agua: {
+            banos,
+            personas,
+            diasSemana,
+            pago,
+            tipoPago: "mensual",
+            consumoMensualLts: aguaConsumoVal,
+            ahorroMensualLts: aguaAhorroVal,
+            fechaRegistro: fechaRegistroIso
+          },
+          calculos: calculosObj
+        };
+
+        const regsActuales = obtenerRegistros();
+        regsActuales.push(registroCompleto);
+        guardarRegistros(regsActuales);
+
+        try {
+          const controller = new AbortController();
+          const timerId = setTimeout(() => controller.abort(), 1500);
+          await Promise.allSettled([
+            fetch(`${API_BASE_URL}/agua`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                idUsuario: usuarioActual?.idUsuario || null,
+                nombreEspacio: nombreRegistro,
+                tipoEspacio: esp,
+                banos,
+                personas,
+                diasSemana,
+                tipoPago: "mensual",
+                pago,
+                consumoMensualLts: aguaConsumoVal,
+                ahorroMensualLts: aguaAhorroVal,
+                fechaRegistro: fechaRegistroIso
+              }),
+              signal: controller.signal
+            }),
+            fetch(`${API_BASE_URL}/residuos`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                idUsuario: usuarioActual?.idUsuario || null,
+                nombre: nombreRegistro,
+                ...datosRes,
+                fechaRegistro: fechaRegistroIso,
+                calculos: calculosObj
+              }),
+              signal: controller.signal
+            })
+          ]);
+          clearTimeout(timerId);
+        } catch (_) {}
+
+        if (isAdminAuthenticated) {
+          try { renderAdminPanel(); } catch (_) {}
+        }
+      } catch (_) {}
+
+      const mEl = document.getElementById("modal-post-login-v12");
+      if (mEl) {
+        mEl.classList.remove("active");
+        mEl.style.setProperty("display", "none", "important");
+      }
+      usuarioActual = null;
+      try { localStorage.removeItem(STORAGE_KEY_SESION); } catch (_) {}
+      document.body.className = "";
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-login")?.classList.add("active");
+      const navEl = document.getElementById("main-nav");
+      if (navEl) navEl.style.setProperty("display", "none", "important");
+      document.querySelectorAll(".sub-tabs").forEach(st => { st.style.setProperty("display", "none", "important"); });
+
+      const formModal = document.getElementById("form-modal-v12");
+      if (formModal) formModal.reset();
+
+      const formLogin = document.getElementById("form-usuario-login");
+      if (formLogin) {
+        formLogin.reset();
+        const edadInp = document.getElementById("user-edad");
+        if (edadInp) edadInp.dispatchEvent(new Event("input"));
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btn-regresar-registro-rapido")?.addEventListener("click", () => {
+      const formEl = document.getElementById("form-modal-v12");
+      const cierreEl = document.getElementById("cierre-aplicar-datos");
+      if (cierreEl) cierreEl.classList.remove("active");
+      if (formEl) formEl.style.display = "block";
+      cerrarModalPostLoginV12();
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const viewLogin = document.getElementById("view-login");
+      if (viewLogin) viewLogin.classList.add("active");
+      const formLogin = document.getElementById("form-usuario-login");
+      if (formLogin) {
+        formLogin.reset();
+        const edadInp = document.getElementById("user-edad");
+        if (edadInp) edadInp.dispatchEvent(new Event("input"));
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    
+    function sincronizarTarjetasUtilidad(val) {
+      const selUtil = document.getElementById("user-utilidad");
+      if (selUtil && selUtil.value !== val) selUtil.value = val;
+      document.querySelectorAll(".opcion-modulo-card").forEach(c => {
+        c.classList.toggle("activa", c.dataset.valorUtilidad === val);
+      });
+      if (val === "agua") aplicarEnfoqueMascotaV12("goti");
+      else if (val === "residuos") aplicarEnfoqueMascotaV12("peti");
+      else aplicarEnfoqueMascotaV12("ambos");
+    }
+    document.querySelectorAll(".opcion-modulo-card").forEach(card => {
+      card.addEventListener("click", () => sincronizarTarjetasUtilidad(card.dataset.valorUtilidad));
+    });
+    document.getElementById("user-utilidad")?.addEventListener("change", e => sincronizarTarjetasUtilidad(e.target.value));
+    document.getElementById("btn-admin-rapido-visual")?.addEventListener("click", abrirVistaAdminParaAdministrador);
+
+    
+    function aplicarPresetInteractivo(preset) {
+      const espSel = document.getElementById("user-espacio");
+      const nomInp = document.getElementById("user-nombre");
+      const edadInp = document.getElementById("user-edad");
+      const tipEl = document.getElementById("mascot-tip-dinamico");
+
+      if (preset === "hogar") {
+        if (espSel) espSel.value = "hogar";
+        if (nomInp && !nomInp.value.trim()) nomInp.value = "Familia en Casa";
+        if (edadInp) edadInp.value = "15";
+        if (document.getElementById("m12-banos")) document.getElementById("m12-banos").value = "2";
+        if (document.getElementById("m12-personas")) document.getElementById("m12-personas").value = "4";
+        if (document.getElementById("m12-alumnos")) document.getElementById("m12-alumnos").value = "4";
+        if (document.getElementById("m12-personal")) document.getElementById("m12-personal").value = "0";
+        if (tipEl) tipEl.textContent = "🏠 Hogar activo: Goti mide regadera/baños y Peti calcula botellas del día.";
+      } else if (preset === "escuela") {
+        if (espSel) espSel.value = "escuela";
+        if (nomInp && !nomInp.value.trim()) nomInp.value = "Grupo Escolar";
+        if (edadInp) edadInp.value = "16";
+        if (document.getElementById("m12-banos")) document.getElementById("m12-banos").value = "8";
+        if (document.getElementById("m12-personas")) document.getElementById("m12-personas").value = "350";
+        if (document.getElementById("m12-alumnos")) document.getElementById("m12-alumnos").value = "350";
+        if (document.getElementById("m12-personal")) document.getElementById("m12-personal").value = "25";
+        if (tipEl) tipEl.textContent = "🏫 Escuela activa: ideal para campañas de botellas PET y ahorro en sanitarios.";
+      } else if (preset === "parque") {
+        if (espSel) espSel.value = "parque";
+        if (nomInp && !nomInp.value.trim()) nomInp.value = "Brigada Parque";
+        if (edadInp) edadInp.value = "22";
+        if (document.getElementById("m12-banos")) document.getElementById("m12-banos").value = "4";
+        if (document.getElementById("m12-personas")) document.getElementById("m12-personas").value = "180";
+        if (document.getElementById("m12-alumnos")) document.getElementById("m12-alumnos").value = "180";
+        if (document.getElementById("m12-personal")) document.getElementById("m12-personal").value = "6";
+        if (tipEl) tipEl.textContent = "🌳 Parque activo: enfocado en visitantes diarios, riego/baños y acopio de PET.";
+      }
+
+      if (espSel) {
+        espSel.dispatchEvent(new Event("change"));
+      }
+      if (edadInp) {
+        edadInp.dispatchEvent(new Event("input"));
+      }
+      actualizarPreviewModalV12();
+
+      document.querySelectorAll(".quick-pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.preset === preset);
+      });
+    }
+
+    document.querySelectorAll(".quick-pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => aplicarPresetInteractivo(btn.dataset.preset));
+    });
+
+    document.querySelectorAll(".mascot-svg .char-goti").forEach(el => {
+      el.addEventListener("click", () => {
+        sincronizarTarjetasUtilidad("agua");
+        const tipEl = document.getElementById("mascot-tip-dinamico");
+        if (tipEl) tipEl.textContent = "💧 Goti seleccionado: enfocado en agua, baños, lavado y ahorro.";
+      });
+    });
+
+    document.querySelectorAll(".mascot-svg .char-peti").forEach(el => {
+      el.addEventListener("click", () => {
+        sincronizarTarjetasUtilidad("residuos");
+        const tipEl = document.getElementById("mascot-tip-dinamico");
+        if (tipEl) tipEl.textContent = "🍾 Peti seleccionado: enfocado en PET, residuos, afluencia y retorno.";
+      });
+    });
+
+    
+    ["gt-unidad-tiempo", "gt-cantidad-tiempo", "gt-base-personalizado"].forEach(id => {
+      document.getElementById(id)?.addEventListener("input", actualizarGuiaAhorroYContaminacion);
+      document.getElementById(id)?.addEventListener("change", actualizarGuiaAhorroYContaminacion);
+    });
+
+    renderDispositivosEditor(); actualizarSimuladorResiduos(); actualizarAyudaEspacio(document.getElementById("user-espacio").value || "hogar");
+    try { localStorage.removeItem(STORAGE_KEY_SESION); } catch {}
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById("view-login")?.classList.add("active");
+    const navInit = document.getElementById("main-nav"); if (navInit) navInit.style.display = "none";
+    if (typeof cerrarModalPostLoginV12 === "function") cerrarModalPostLoginV12();
+  </script>
+</body>
+</html>
